@@ -1,0 +1,13 @@
+BT DESTEK KURUMSAL REHBERİ
+
+1. VPN KURULUMU
+VPN bağlantısı için 'AnyConnect' uygulamasını kurun. Sunucu adresi: vpn.kurum.gov.tr. TC Kimlik No ve portal şifrenizle giriş yapın.
+
+2. YENİ PERSONEL BİLGİSAYAR TALEBİ
+Yeni başlayan personel için 'EBYS' üzerinden 'Donanım Talep Formu' doldurulmalıdır. Onaydan sonra 3 iş günü içinde kurulum yapılır.
+
+3. E-İMZA SORUNLARI
+E-imza çalışmıyorsa 'Kamu SM' üzerinden sürücülerin güncel olduğundan emin olun. 'AKİS' kart izleyici uygulamasını kontrol edin.
+
+4. MİSAFİR Wİ-Fİ
+Ziyaretçiler için 'GUEST' ağına bağlanıp, SMS doğrulaması ile internete erişim sağlanabilir. Günlük 2GB limit vardır.

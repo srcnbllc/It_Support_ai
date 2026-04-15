@@ -1,0 +1,14 @@
+{
+  "LDAP-101": [
+    { "type": "Laptop", "model": "MacBook Pro M2", "serial": "SN-A101-MBP", "assignedAt": "2023-01-15" },
+    { "type": "Monitor", "model": "Dell 27\" 4K", "serial": "SN-D27-4K", "assignedAt": "2023-01-20" },
+    { "type": "Peripheral", "model": "Logitech MX Master 3S", "serial": "SN-L-MX-3S", "assignedAt": "2023-02-01" }
+  ],
+  "LDAP-102": [
+    { "type": "Laptop", "model": "Lenovo ThinkPad X1", "serial": "SN-L102-TP", "assignedAt": "2022-11-10" },
+    { "type": "Phone", "model": "iPhone 13", "serial": "SN-I13-102", "assignedAt": "2023-03-05" }
+  ],
+  "Guest": [
+    { "type": "Temporary Access Card", "model": "RFID-GUEST", "serial": "G-999", "assignedAt": "2026-04-13" }
+  ]
+}

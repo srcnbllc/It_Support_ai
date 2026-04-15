@@ -1,0 +1,10 @@
+{
+  "port": 3000,
+  "ollamaUrl": "http://localhost:11434/api/generate",
+  "ollamaModel": "phi:latest",
+  "enableAi": true,
+  "maxTokens": 400,
+  "contextSize": 4096,
+  "cacheEnabled": true,
+  "turkishValidation": true
+}

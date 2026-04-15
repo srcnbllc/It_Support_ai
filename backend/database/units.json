@@ -1,0 +1,39 @@
+[
+  {
+    "name": "Genel Müdürlük",
+    "manager": "Sema Akça",
+    "title": "",
+    "parentId": null,
+    "type": "MAIN",
+    "id": 1000
+  },
+  {
+    "name": "Bilgi İşlem Müdürlüğü",
+    "manager": "Sercan Yılmaz",
+    "title": "",
+    "parentId": 1000,
+    "type": "DIRECTORATE",
+    "id": 2000
+  },
+  {
+    "name": "Yazılım Geliştirme Şefliği",
+    "manager": "Ahmet Teknik",
+    "parentId": "5000",
+    "type": "CHIEFDOM",
+    "id": 3000
+  },
+  {
+    "name": "Sistem & Altyapı Şefliği",
+    "manager": "Mehmet Altyapı",
+    "parentId": 2000,
+    "type": "CHIEFDOM",
+    "id": 4000
+  },
+  {
+    "name": "Destek Hizmetleri Birimi",
+    "manager": "Ayşe Destek",
+    "parentId": 4000,
+    "type": "UNIT",
+    "id": 5000
+  }
+]

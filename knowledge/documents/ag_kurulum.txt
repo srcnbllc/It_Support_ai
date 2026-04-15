@@ -1,0 +1,10 @@
+BOĞAZİÇİ ÜNİVERSİTESİ YEREL AĞ VE WİFİ SORUN GİDERME REHBERİ
+
+Yeni personele sağlanan VDI (Sanal Masaüstü) veya fiziksel cihazlarda internete bağlanılamaması durumunda şu adımlar izlenmelidir:
+Proxy Ayarları: Kurum cihazlarında bazen manuel proxy devrede kalmış olabilir. Ayarlar > Ağ ve İnternet > Proxy bölümünden "Ayarları otomatik algıla" seçeneği açık olmalıdır.
+
+VPN ve Uzaktan Çalışma: Kampüs dışından şirket portalına girmeye çalışan personel "Boğaziçi Secure VPN" ürününü açmak zorundadır. VPN çalışmazsa, ana parolanın güncellenmiş olup olmadığını İK portalından teyit etmeleri gerekir.
+
+Misafir Ağı Bağlantısı: Üniversiteyi ziyaret eden misafirler "Bogazici_Guest" ağını seçtikten sonra tarayıcılarında açılan ekrandan T.C. Kimlik veya Pasaport No ile SMS şifresi alarak internete bağlanabilirler. 
+
+Yerel DNS hatası görülüyorsa, CMD ekranından "ipconfig /flushdns" çalıştırılması zorunludur.

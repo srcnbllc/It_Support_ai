@@ -1,0 +1,177 @@
+◇ injected env (8) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+[WATCHER] Monitoring knowledge base at: /home/debug/BT_Asistan/bt-support-ai/knowledge/documents
+[RAG] Starting full ingestion for 10 files...
+==================================================
+🚀 Boğaziçi-AI Enterprise Engine Active
+📡 Port: 3000
+==================================================
+[AUTO-LEARNER] Kurumsal AI BP.30_Bilgi Teknolojileri Hizmetleri ProsedÃ¼rÃ¼Ã¼.docx dosyasını okuyor ve eğitiyor...
+[RAG] Loaded 0 vector chunks into memory.
+[RAG] Processing BP.30_Bilgi Teknolojileri Hizmetleri ProsedÃ¼rÃ¼Ã¼.docx (Semantik Örtüşmeli 44 parça)...
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[AI SERVICE] Generation Error (Attempt 1): timeout of 120000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[AI SERVICE] Generation Error (Attempt 2): timeout of 120000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[AI SERVICE] Generation Error (Attempt 3): timeout of 120000ms exceeded
+[AUTO-LEARNER] JSON Ayrıştırma Hatası. Çıktı geçerli bir JSON değil: Üzgünüm, şu an cevap üretemiyorum. Sistem yoğunluğu sebebiyle bağlantı zaman aşımına uğradı.
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Vector Database updated with BP.30_Bilgi Teknolojileri Hizmetleri ProsedÃ¼rÃ¼Ã¼.docx. Total chunks: 0
+[AUTO-LEARNER] Kurumsal AI BS-043_AÄ, Sistem ve Alt YapÄ± YÃ¶netimi SÃ¼reÃ§ KartÄ±.docx dosyasını okuyor ve eğitiyor...
+[RAG] Processing BS-043_AÄ, Sistem ve Alt YapÄ± YÃ¶netimi SÃ¼reÃ§ KartÄ±.docx (Semantik Örtüşmeli 8 parça)...
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Vector Database updated with BS-043_AÄ, Sistem ve Alt YapÄ± YÃ¶netimi SÃ¼reÃ§ KartÄ±.docx. Total chunks: 0
+[AUTO-LEARNER] Kurumsal AI BS-045_Bilgi ve Veri YÃ¶netimi SÃ¼reÃ§ KartÄ±.docx dosyasını okuyor ve eğitiyor...
+[RAG] Processing BS-045_Bilgi ve Veri YÃ¶netimi SÃ¼reÃ§ KartÄ±.docx (Semantik Örtüşmeli 18 parça)...
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[AI SERVICE] Generation Error (Attempt 1): timeout of 120000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[AI SERVICE] Generation Error (Attempt 1): timeout of 120000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[AI SERVICE] Generation Error (Attempt 2): timeout of 120000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Vector Database updated with BS-045_Bilgi ve Veri YÃ¶netimi SÃ¼reÃ§ KartÄ±.docx. Total chunks: 0
+[AUTO-LEARNER] Kurumsal AI BS-046_KullanÄ±cÄ± Ä°Ålemleri ve KullanÄ±cÄ± DesteÄi SÃ¼reÃ§ KartÄ±.docx dosyasını okuyor ve eğitiyor...
+[RAG] Processing BS-046_KullanÄ±cÄ± Ä°Ålemleri ve KullanÄ±cÄ± DesteÄi SÃ¼reÃ§ KartÄ±.docx (Semantik Örtüşmeli 9 parça)...
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[AI SERVICE] Generation Error (Attempt 2): timeout of 120000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Vector Database updated with BS-046_KullanÄ±cÄ± Ä°Ålemleri ve KullanÄ±cÄ± DesteÄi SÃ¼reÃ§ KartÄ±.docx. Total chunks: 0
+[AUTO-LEARNER] Kurumsal AI BS-047_Yeni YazÄ±lÄ±m GeliÅtirme ve YazÄ±lÄ±m YÃ¶netimi SÃ¼reÃ§ KartÄ±.docx dosyasını okuyor ve eğitiyor...
+[RAG] Processing BS-047_Yeni YazÄ±lÄ±m GeliÅtirme ve YazÄ±lÄ±m YÃ¶netimi SÃ¼reÃ§ KartÄ±.docx (Semantik Örtüşmeli 9 parça)...
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[AI SERVICE] Generation Error (Attempt 3): timeout of 120000ms exceeded
+[AUTO-LEARNER] JSON Ayrıştırma Hatası. Çıktı geçerli bir JSON değil: Üzgünüm, şu an cevap üretemiyorum. Sistem yoğunluğu sebebiyle bağlantı zaman aşımına uğradı.
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Vector Database updated with BS-047_Yeni YazÄ±lÄ±m GeliÅtirme ve YazÄ±lÄ±m YÃ¶netimi SÃ¼reÃ§ KartÄ±.docx. Total chunks: 0
+[AUTO-LEARNER] Kurumsal AI ag_kurulum.txt dosyasını okuyor ve eğitiyor...
+[RAG] Processing ag_kurulum.txt (Semantik Örtüşmeli 1 parça)...
+[AI SERVICE] Generation Error (Attempt 3): timeout of 120000ms exceeded
+[AUTO-LEARNER] JSON Ayrıştırma Hatası. Çıktı geçerli bir JSON değil: Üzgünüm, şu an cevap üretemiyorum. Sistem yoğunluğu sebebiyle bağlantı zaman aşımına uğradı.
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Vector Database updated with ag_kurulum.txt. Total chunks: 0
+[AUTO-LEARNER] Kurumsal AI bogazici_genel.txt dosyasını okuyor ve eğitiyor...
+[RAG] Processing bogazici_genel.txt (Semantik Örtüşmeli 3 parça)...
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Vector Database updated with bogazici_genel.txt. Total chunks: 0
+[AUTO-LEARNER] Kurumsal AI bogazici_kurumsal.txt dosyasını okuyor ve eğitiyor...
+[RAG] Processing bogazici_kurumsal.txt (Semantik Örtüşmeli 2 parça)...
+[AI SERVICE] Generation Error (Attempt 1): timeout of 120000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Vector Database updated with bogazici_kurumsal.txt. Total chunks: 0
+[AUTO-LEARNER] Kurumsal AI bt_rehber.txt dosyasını okuyor ve eğitiyor...
+[RAG] Processing bt_rehber.txt (Semantik Örtüşmeli 1 parça)...
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Vector Database updated with bt_rehber.txt. Total chunks: 0
+[AUTO-LEARNER] Kurumsal AI uygulama_rehberi.txt dosyasını okuyor ve eğitiyor...
+[RAG] Processing uygulama_rehberi.txt (Semantik Örtüşmeli 2 parça)...
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Embedding generation failed or timed out: timeout of 10000ms exceeded
+[RAG] Vector Database updated with uygulama_rehberi.txt. Total chunks: 0
+[RAG] Full re-index completed. Total chunks: 0
+[APP] Initial RAG indexing completed.
+[AI SERVICE] Generation Error (Attempt 1): timeout of 120000ms exceeded
+[AI SERVICE] Generation Error (Attempt 2): timeout of 120000ms exceeded
+[AI SERVICE] Generation Error (Attempt 2): timeout of 120000ms exceeded
+[AI SERVICE] Generation Error (Attempt 3): timeout of 120000ms exceeded
+[AUTO-LEARNER] JSON Ayrıştırma Hatası. Çıktı geçerli bir JSON değil: Üzgünüm, şu an cevap üretemiyorum. Sistem yoğunluğu sebebiyle bağlantı zaman aşımına uğradı.
+[AI SERVICE] Generation Error (Attempt 3): timeout of 120000ms exceeded
+[AUTO-LEARNER] JSON Ayrıştırma Hatası. Çıktı geçerli bir JSON değil: Üzgünüm, şu an cevap üretemiyorum. Sistem yoğunluğu sebebiyle bağlantı zaman aşımına uğradı.
+[AI SERVICE] Generation Error (Attempt 1): timeout of 120000ms exceeded
+[AI SERVICE] Generation Error (Attempt 1): timeout of 120000ms exceeded
+[AI SERVICE] Generation Error (Attempt 2): timeout of 120000ms exceeded
+[AI SERVICE] Generation Error (Attempt 2): timeout of 120000ms exceeded
+[AI SERVICE] Generation Error (Attempt 3): timeout of 120000ms exceeded
+[AUTO-LEARNER] JSON Ayrıştırma Hatası. Çıktı geçerli bir JSON değil: Üzgünüm, şu an cevap üretemiyorum. Sistem yoğunluğu sebebiyle bağlantı zaman aşımına uğradı.
+[AI SERVICE] Generation Error (Attempt 3): timeout of 120000ms exceeded
+[AUTO-LEARNER] JSON Ayrıştırma Hatası. Çıktı geçerli bir JSON değil: Üzgünüm, şu an cevap üretemiyorum. Sistem yoğunluğu sebebiyle bağlantı zaman aşımına uğradı.
+[AI SERVICE] Generation Error (Attempt 1): timeout of 120000ms exceeded
+[AI SERVICE] Generation Error (Attempt 1): timeout of 120000ms exceeded
+[AI SERVICE] Generation Error (Attempt 2): timeout of 120000ms exceeded
+[AI SERVICE] Generation Error (Attempt 2): timeout of 120000ms exceeded
+[AI SERVICE] Generation Error (Attempt 3): timeout of 120000ms exceeded
+[AUTO-LEARNER] JSON Ayrıştırma Hatası. Çıktı geçerli bir JSON değil: Üzgünüm, şu an cevap üretemiyorum. Sistem yoğunluğu sebebiyle bağlantı zaman aşımına uğradı.
+[AI SERVICE] Generation Error (Attempt 3): timeout of 120000ms exceeded
+[AUTO-LEARNER] JSON Ayrıştırma Hatası. Çıktı geçerli bir JSON değil: Üzgünüm, şu an cevap üretemiyorum. Sistem yoğunluğu sebebiyle bağlantı zaman aşımına uğradı.
+[AI SERVICE] Generation Error (Attempt 1): timeout of 120000ms exceeded
+[AI SERVICE] Generation Error (Attempt 2): timeout of 120000ms exceeded
+[AI SERVICE] Generation Error (Attempt 3): timeout of 120000ms exceeded
+[AUTO-LEARNER] JSON Ayrıştırma Hatası. Çıktı geçerli bir JSON değil: Üzgünüm, şu an cevap üretemiyorum. Sistem yoğunluğu sebebiyle bağlantı zaman aşımına uğradı.

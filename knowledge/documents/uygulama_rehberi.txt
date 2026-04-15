@@ -1,0 +1,24 @@
+BOĞAZİÇİ YÖNETİM A.Ş. - KURUMSAL UYGULAMA REHBERİ
+
+1. EBYS (Elektronik Belge Yönetim Sistemi)
+Açıklama: Kurumsal yazışmalar ve talep formları için kullanılır.
+Kısayol Linki: http://ebys.bogazici.local
+Kullanım Kılavuzu: EBYS üzerinden form oluşturmak için 'Yeni Evrak' -> 'Talep Formu' adımlarını izleyin.
+
+2. LOGO HR (İnsan Kaynakları Sistemi)
+Açıklama: Bordro, izin talebi ve personel bilgileri için kullanılır.
+Kısayol Linki: http://hr.bogazici.local
+Kullanım Kılavuzu: İzin talebi için 'Self Servis' modülünü kullanın.
+
+3. ZİMMET SİSTEMİ
+Açıklama: Üzerinizdeki donanım ve ekipmanları takip etmek için kullanılır.
+Kısayol Linki: http://zimmet.bogazici.local
+Kullanım Kılavuzu: Donanım iadesi için BT birimine gitmeden önce sistemden 'İade Talebi' oluşturun.
+
+4. KURUMSAL E-POSTA (OUTLOOK WEB)
+Kısayol Linki: https://mail.bogazici.com.tr
+Destek: Kota artırımı için BT birimine talep açılmalıdır (EBYS üzerinden).
+
+5. YARDIM MASASI (SUPPORT TICKET)
+Kısayol Linki: http://destek.bogazici.local
+Kullanım: Arıza kayıtlarını bu portal üzerinden takip edebilirsiniz.

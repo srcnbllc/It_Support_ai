@@ -1,0 +1,77 @@
+{
+  "LDAP-101": {
+    "history": [
+      {
+        "role": "user",
+        "content": "merhaba",
+        "timestamp": 1776245118471
+      },
+      {
+        "role": "assistant",
+        "content": {
+          "solution": "Merhaba! Ben **BT Pozitif AI**, Boğaziçi Yönetim'in kurumsal yapay zeka asistanıyım. Size nasıl yardımcı olabilirim?\n\n💻 BT Destek · 🏢 Kurumsal Bilgi · 📜 İdari İşler · 🔍 Zimmet Sorgu",
+          "layer": 1,
+          "confidence": 0.95,
+          "apiAction": null
+        },
+        "timestamp": 1776245118528
+      },
+      {
+        "role": "user",
+        "content": "selamlar",
+        "timestamp": 1776245349040
+      },
+      {
+        "role": "assistant",
+        "content": {
+          "solution": "Merhaba! Ben **BT Pozitif AI**, Boğaziçi Yönetim'in kurumsal yapay zeka asistanıyım. Size nasıl yardımcı olabilirim?\n\n💻 BT Destek · 🏢 Kurumsal Bilgi · 📜 İdari İşler · 🔍 Zimmet Sorgu",
+          "layer": 1,
+          "confidence": 0.95,
+          "apiAction": null
+        },
+        "timestamp": 1776245349052
+      },
+      {
+        "role": "user",
+        "content": "bilgi teknolojileri prosedürleri nelerdir",
+        "timestamp": 1776245374108
+      },
+      {
+        "role": "assistant",
+        "content": {
+          "solution": "Boğaziçi Yönetim bünyesinde erişebileceğiniz ana prosedürler şunlardır:\n\n1. **💻 BT Hizmetleri Prosedürü** (Kurumsal şifre, ağ ve donanım kuralları)\n2. **👥 İK Yönetmeliği** (İzin, yan haklar ve disiplin kuralları)\n3. **🏠 Tesis Yönetim Esasları** (Site ve bina yönetim standartları)\n4. **🛡️ KVKK ve Veri Güvenliği** (Kişisel verilerin korunması)\n\nDetaylı dökümanlara ulaşmak için sol menüdeki **'Dökümanlar'** sekmesine göz atabilir veya spesifik bir konu sorabilirsiniz.",
+          "layer": 1,
+          "confidence": 1,
+          "apiAction": null
+        },
+        "timestamp": 1776245374109
+      },
+      {
+        "role": "user",
+        "content": "işe başlama süreci nedir",
+        "timestamp": 1776245484179
+      },
+      {
+        "role": "user",
+        "content": "boğaziçi uygulama yetki matrisi hakkında özet bilgiler ver",
+        "timestamp": 1776245899696
+      },
+      {
+        "role": "assistant",
+        "content": {
+          "solution": "🏢 **Boğaziçi Yönetim A.Ş. Hakkında:**\n\nBoğaziçi Yönetim A.Ş., İBB iştiraklerinden biri olarak **1997 yılından beri** entegre tesis yönetimi, toplu konut yönetimi ve sosyal tesis işletmeciliği yapmaktadır.\n\n**Hizmet Alanlarımız:**\n- 🚌 Büyük İstanbul Otogarı yönetimi\n- 🌳 Kemerburgaz Kent Ormanı ve yeşil alanlar\n- 🏠 Toplu konut yönetimi (KİPTAŞ vb.)\n- 🚻 Şehir tuvaletleri ve sosyal tesisler\n\nDetaylı bilgi: [bogaziciyonetim.istanbul](https://bogaziciyonetim.istanbul/)",
+          "layer": 1,
+          "confidence": 0.95,
+          "apiAction": null
+        },
+        "timestamp": 1776245899697
+      },
+      {
+        "role": "user",
+        "content": "uygulama rehberinde nelerde var",
+        "timestamp": 1776253606242
+      }
+    ],
+    "lastActive": 1776253606239
+  }
+}

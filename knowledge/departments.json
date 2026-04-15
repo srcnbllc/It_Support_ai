@@ -1,0 +1,79 @@
+[
+  {
+    "id": "BT",
+    "name": "Bilgi İşlem (BT)",
+    "description": "Teknoloji altyapısı ve yazılım sistemleri",
+    "topics": [
+      "network",
+      "hardware",
+      "software",
+      "vpn",
+      "server"
+    ],
+    "head": "BT Direktörü",
+    "extension": "1234",
+    "email": "bt@bogaziciyonetim.com"
+  },
+  {
+    "id": "IK",
+    "name": "İnsan Kaynakları",
+    "description": "Personel işlemleri ve insan kaynakları yönetimi",
+    "topics": [
+      "hr",
+      "leave",
+      "payroll",
+      "recruitment"
+    ],
+    "head": "İK Direktörü",
+    "extension": "1100",
+    "email": "ik@bogaziciyonetim.com"
+  },
+  {
+    "id": "Muhasebe",
+    "name": "Muhasebe & Finans",
+    "description": "Mali işlemler ve finansal raporlama",
+    "topics": [
+      "finance",
+      "billing",
+      "accounting"
+    ],
+    "head": "Mali İşler Direktörü",
+    "extension": "1200",
+    "email": "muhasebe@bogaziciyonetim.com"
+  },
+  {
+    "id": "Saha Operasyon",
+    "name": "Saha Operasyonları",
+    "description": "Tesis bakım ve saha ekipleri",
+    "topics": [
+      "facility",
+      "maintenance",
+      "field"
+    ],
+    "head": "Operasyon Müdürü",
+    "extension": "1300",
+    "email": "operasyon@bogaziciyonetim.com"
+  },
+  {
+    "id": "Yönetim",
+    "name": "Üst Yönetim",
+    "description": "Genel müdürlük ve yönetim kurulu",
+    "topics": [
+      "all"
+    ],
+    "head": "Genel Müdür",
+    "extension": "1000",
+    "email": "yonetim@bogaziciyonetim.com"
+  },
+  {
+    "id": "Genel",
+    "name": "Genel / Bilinmiyor",
+    "description": "Departmanı belirlenemeyen kullanıcılar",
+    "topics": [
+      "general"
+    ],
+    "head": null,
+    "extension": "1234",
+    "email": "bt@bogaziciyonetim.com"
+  }
+]

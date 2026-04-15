@@ -1,0 +1,166 @@
+import React, { useState, useEffect } from "react";
+import { Users, UserPlus, Search, Edit3, Trash2, Mail, Shield, Building2, Check, X, Filter } from "lucide-react";
+
+const API = '/admin';
+
+export default function UserManagement() {
+  const [users, setUsers] = useState({});
+  const [searchTerm, setSearchTerm] = useState("");
+  const [editingId, setEditingId] = useState(null);
+  const [editForm, setEditForm] = useState({ name: "", role: "", department: "" });
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchUsers();
+  }, []);
+
+  const fetchUsers = async () => {
+    try {
+      const res = await fetch(`${API}/users`);
+      if (res.ok) setUsers(await res.json());
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleEdit = (id, user) => {
+    setEditingId(id);
+    setEditForm({ ...user });
+  };
+
+  const handleSave = async (id) => {
+    // We treat POST /users as an upsert in the backenduserService
+    try {
+      const res = await fetch(`${API}/users`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: id, ...editForm })
+      });
+      if (res.ok) {
+        setEditingId(null);
+        fetchUsers();
+      }
+    } catch (e) { console.error(e); }
+  };
+
+  const userList = Object.entries(users).filter(([id, u]) => 
+    u.name?.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    id.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  return (
+    <div className="p-8 space-y-8 animate-fade">
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-100 font-outfit">Kullanıcı Yönetimi</h1>
+          <p className="text-slate-400 text-sm mt-1">Personel yetkileri, departman atamaları ve erişim kontrolü.</p>
+        </div>
+        <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2 shadow-lg shadow-blue-500/20 transition-all">
+            <UserPlus size={18} />
+            YENİ PERSONEL EKLE
+        </button>
+      </div>
+
+      {/* Control Bar */}
+      <div className="flex flex-wrap gap-4 items-center">
+        <div className="relative flex-1 min-w-[300px]">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
+          <input 
+            type="text" 
+            placeholder="İsim veya Sicil No ile ara..." 
+            className="w-full bg-slate-900 border border-slate-700 rounded-2xl py-3 pl-12 pr-4 text-sm text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+        <button className="p-3 bg-slate-800 text-slate-400 rounded-xl border border-slate-700 hover:text-white transition-all">
+            <Filter size={18} />
+        </button>
+      </div>
+
+      {/* User Table */}
+      <div className="glass-panel rounded-[32px] border border-slate-700/50 overflow-hidden">
+        <table className="w-full text-left">
+          <thead className="bg-slate-800/50 text-slate-500 text-[10px] uppercase tracking-widest font-bold border-b border-slate-700/50">
+            <tr>
+              <th className="px-8 py-5">Personel / Sicil</th>
+              <th className="px-8 py-5">Departman</th>
+              <th className="px-8 py-5">Yetki Seviyesi</th>
+              <th className="px-8 py-5 text-right">İşlemler</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-700/30">
+            {loading ? (
+                <tr><td colSpan={4} className="px-8 py-20 text-center text-slate-600 animate-pulse">Kullanıcı verileri yükleniyor...</td></tr>
+            ) : userList.length === 0 ? (
+                <tr><td colSpan={4} className="px-8 py-20 text-center text-slate-600">Arama kriterlerine uygun personel bulunamadı.</td></tr>
+            ) : userList.map(([id, user]) => (
+              <tr key={id} className="hover:bg-slate-800/20 transition-all group">
+                <td className="px-8 py-5">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 border border-slate-700 group-hover:border-blue-500/50 transition-all">
+                        <Users size={18} />
+                    </div>
+                    <div>
+                        {editingId === id ? (
+                            <input className="bg-slate-900 border border-slate-700 rounded p-1 text-sm text-white" value={editForm.name} onChange={e => setEditForm({...editForm, name: e.target.value})} />
+                        ) : (
+                            <h4 className="text-slate-100 font-bold">{user.name}</h4>
+                        )}
+                        <p className="font-mono text-[10px] text-slate-500">{id}</p>
+                    </div>
+                  </div>
+                </td>
+                <td className="px-8 py-5">
+                    <div className="flex items-center gap-2 text-slate-400">
+                        <Building2 size={14} className="text-blue-500/50" />
+                        {editingId === id ? (
+                            <input className="bg-slate-900 border border-slate-700 rounded p-1 text-sm text-white w-32" value={editForm.department} onChange={e => setEditForm({...editForm, department: e.target.value})} />
+                        ) : (
+                            <span className="text-sm">{user.department}</span>
+                        )}
+                    </div>
+                </td>
+                <td className="px-8 py-5">
+                    {editingId === id ? (
+                        <select className="bg-slate-900 border border-slate-700 rounded p-1 text-sm text-white" value={editForm.role} onChange={e => setEditForm({...editForm, role: e.target.value})}>
+                            <option value="Admin">Admin</option>
+                            <option value="Personel">Personel</option>
+                            <option value="Yönetici">Yönetici</option>
+                        </select>
+                    ) : (
+                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase transition-all ${user.role === 'Admin' ? 'bg-purple-500/10 text-purple-400 border border-purple-500/20' : 'bg-slate-700/50 text-slate-400'}`}>
+                            <Shield size={10} />
+                            {user.role}
+                        </span>
+                    )}
+                </td>
+                <td className="px-8 py-5 text-right">
+                  <div className="flex justify-end gap-2">
+                    {editingId === id ? (
+                        <>
+                            <button onClick={() => handleSave(id)} title="Kaydet" className="p-2 text-green-400 hover:bg-green-400/10 rounded-xl transition-all"><Check size={18} /></button>
+                            <button onClick={() => setEditingId(null)} title="İptal" className="p-2 text-slate-500 hover:bg-slate-500/10 rounded-xl transition-all"><X size={18} /></button>
+                        </>
+                    ) : (
+                        <>
+                            <button onClick={() => handleEdit(id, user)} className="p-2 text-slate-500 hover:text-blue-400 hover:bg-blue-400/5 rounded-xl transition-all" title="Düzenle">
+                                <Edit3 size={18} />
+                            </button>
+                            <button className="p-2 text-slate-500 hover:text-red-400 hover:bg-red-400/5 rounded-xl transition-all" title="Sil">
+                                <Trash2 size={18} />
+                            </button>
+                        </>
+                    )}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
