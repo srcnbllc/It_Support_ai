@@ -82,7 +82,7 @@ export default function Dashboard() {
             <div className="px-4 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs font-bold text-slate-400">
                 GÜNCELLEME: {new Date().toLocaleTimeString()}
             </div>
-            <button className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition-all active:scale-95 shadow-lg shadow-blue-600/20">
+            <button onClick={() => window.print()} className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition-all active:scale-95 shadow-lg shadow-blue-600/20">
                 PDF RAPORU AL
             </button>
         </div>

@@ -8,6 +8,7 @@ export default function Chat() {
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const messagesEndRef = useRef(null);
+    const [attachToast, setAttachToast] = useState(false);
     const userId = 'LDAP-101'; // In production, this would come from auth
 
     const scrollToBottom = () => {
@@ -219,13 +220,18 @@ export default function Chat() {
 
             {/* Input Area */}
             <div className="p-8 bg-[#1e293b]/50 backdrop-blur-xl border-t border-white/10">
+                {attachToast && (
+                    <div className="max-w-5xl mx-auto mb-4 px-5 py-3 bg-blue-500/10 border border-blue-500/20 rounded-2xl text-blue-300 text-sm font-bold flex items-center gap-3 animate-fade">
+                        <Paperclip size={16} /> Dosya ekleme özelliği yakında aktif olacak. Şu an metin tabanlı sorgular desteklenmektedir.
+                    </div>
+                )}
                 <form 
                     onSubmit={handleSend} 
                     className="max-w-5xl mx-auto relative group"
                     autoComplete="off"
                 >
                     <div className="absolute left-5 top-1/2 -translate-y-1/2 flex gap-2">
-                        <button type="button" className="p-2.5 text-slate-400 hover:text-white transition-all hover:bg-white/5 rounded-xl">
+                        <button type="button" onClick={() => { setAttachToast(true); setTimeout(() => setAttachToast(false), 4000); }} className="p-2.5 text-slate-400 hover:text-white transition-all hover:bg-white/5 rounded-xl">
                             <Paperclip size={22} />
                         </button>
                     </div>

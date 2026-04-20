@@ -41,6 +41,45 @@ export default function APINavigator() {
     }
   };
 
+  const deleteApi = async (id) => {
+    if (!window.confirm("Bu API tanımını silmek istediğinize emin misiniz?")) return;
+    try {
+      const res = await fetch(`${API}/api-defs/${id}`, { method: "DELETE" });
+      if (res.ok) fetchApiDefs();
+    } catch (e) { console.error(e); }
+  };
+
+  const importSwaggerFile = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      try {
+        const json = JSON.parse(ev.target.result);
+        // Support Swagger/OpenAPI paths object
+        const paths = json.paths || {};
+        const entries = Object.entries(paths);
+        if (entries.length === 0) { alert("Geçerli bir Swagger/OpenAPI dosyası bulunamadı."); return; }
+        let imported = 0;
+        for (const [path, methods] of entries) {
+          for (const method of Object.keys(methods)) {
+            const op = methods[method];
+            await fetch(`${API}/api-defs`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name: op.summary || path, url: path, method: method.toUpperCase() })
+            });
+            imported++;
+          }
+        }
+        alert(`${imported} API tanımı başarıyla içe aktarıldı.`);
+        fetchApiDefs();
+        setActiveTab("list");
+      } catch (err) { alert("Dosya ayrıştırılamadı: Geçerli bir JSON/Swagger dosyası yükleyin."); }
+    };
+    reader.readAsText(file);
+  };
+
   const runTest = async (api) => {
     setLoading(true);
     setTestResult(null);
@@ -103,7 +142,7 @@ export default function APINavigator() {
                             <button onClick={() => runTest(api)} className="p-2 text-blue-400 hover:bg-blue-400/10 rounded-lg transition-colors">
                                 <Play size={16} />
                             </button>
-                            <button className="p-2 text-slate-600 hover:text-red-400 rounded-lg transition-colors">
+                            <button onClick={() => deleteApi(api.id)} className="p-2 text-slate-600 hover:text-red-400 rounded-lg transition-colors">
                                 <Trash2 size={16} />
                             </button>
                         </div>
@@ -183,7 +222,7 @@ export default function APINavigator() {
                     <h3 className="text-xl font-bold text-white">Swagger / Postman İçe Aktar</h3>
                     <p className="text-slate-400 text-sm mt-2 max-w-xs mx-auto">Mevcut API koleksiyonlarınızı JSON olarak yükleyerek saniyeler içinde entegre edin.</p>
                 </div>
-                <input type="file" className="hidden" id="api-file" />
+                <input type="file" accept=".json" className="hidden" id="api-file" onChange={importSwaggerFile} />
                 <button onClick={() => document.getElementById('api-file').click()} className="px-8 py-3 bg-slate-800 border border-slate-700 text-white font-bold rounded-xl hover:bg-slate-700 transition-all flex items-center gap-2">
                     <Plus size={18} />
                     DOSYA SEÇİN (.json)

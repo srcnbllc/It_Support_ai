@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { 
     Database, Plus, Trash2, Zap, Server, Globe, 
     Key, Activity, Cloud, CheckCircle, AlertCircle, 
-    Loader2, X, Link2, Ghost, RefreshCw 
+    Loader2, X, Link2, Ghost, RefreshCw, Landmark
 } from "lucide-react";
 
 const API = '/admin';

@@ -9,6 +9,9 @@ export default function UserManagement() {
   const [editingId, setEditingId] = useState(null);
   const [editForm, setEditForm] = useState({ name: "", role: "", department: "" });
   const [loading, setLoading] = useState(true);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [newUser, setNewUser] = useState({ userId: "", name: "", department: "", role: "Personel" });
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     fetchUsers();
@@ -45,6 +48,32 @@ export default function UserManagement() {
     } catch (e) { console.error(e); }
   };
 
+  const handleAddUser = async () => {
+    if (!newUser.userId || !newUser.name) return;
+    setSaving(true);
+    try {
+      const res = await fetch(`${API}/users`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newUser)
+      });
+      if (res.ok) {
+        setShowAddModal(false);
+        setNewUser({ userId: "", name: "", department: "", role: "Personel" });
+        fetchUsers();
+      }
+    } catch (e) { console.error(e); }
+    finally { setSaving(false); }
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm(`"${users[id]?.name}" kullanıcısını silmek istediğinize emin misiniz?`)) return;
+    try {
+      const res = await fetch(`${API}/users/${id}`, { method: "DELETE" });
+      if (res.ok) fetchUsers();
+    } catch (e) { console.error(e); }
+  };
+
   const userList = Object.entries(users).filter(([id, u]) => 
     u.name?.toLowerCase().includes(searchTerm.toLowerCase()) || 
     id.toLowerCase().includes(searchTerm.toLowerCase())
@@ -57,7 +86,7 @@ export default function UserManagement() {
           <h1 className="text-3xl font-bold text-slate-100 font-outfit">Kullanıcı Yönetimi</h1>
           <p className="text-slate-400 text-sm mt-1">Personel yetkileri, departman atamaları ve erişim kontrolü.</p>
         </div>
-        <button className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2 shadow-lg shadow-blue-500/20 transition-all">
+        <button onClick={() => setShowAddModal(true)} className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2 shadow-lg shadow-blue-500/20 transition-all">
             <UserPlus size={18} />
             YENİ PERSONEL EKLE
         </button>
@@ -149,7 +178,7 @@ export default function UserManagement() {
                             <button onClick={() => handleEdit(id, user)} className="p-2 text-slate-500 hover:text-blue-400 hover:bg-blue-400/5 rounded-xl transition-all" title="Düzenle">
                                 <Edit3 size={18} />
                             </button>
-                            <button className="p-2 text-slate-500 hover:text-red-400 hover:bg-red-400/5 rounded-xl transition-all" title="Sil">
+                            <button onClick={() => handleDelete(id)} className="p-2 text-slate-500 hover:text-red-400 hover:bg-red-400/5 rounded-xl transition-all" title="Sil">
                                 <Trash2 size={18} />
                             </button>
                         </>
@@ -161,6 +190,65 @@ export default function UserManagement() {
           </tbody>
         </table>
       </div>
+
+      {/* Add User Modal */}
+      {showAddModal && (
+        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-xl">
+          <div className="glass-panel w-full max-w-lg p-10 rounded-[40px] border border-white/10 shadow-2xl space-y-8 animate-fade text-white">
+            <div className="flex justify-between items-center">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 bg-blue-600/20 text-blue-400 rounded-2xl flex items-center justify-center">
+                  <UserPlus size={28} />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-black font-outfit">Yeni Personel Ekle</h3>
+                  <p className="text-slate-500 text-[10px] font-black uppercase tracking-widest mt-1">Kullanıcı Kaydı</p>
+                </div>
+              </div>
+              <button onClick={() => setShowAddModal(false)} className="text-slate-500 hover:text-white transition-colors"><X size={28} /></button>
+            </div>
+
+            <div className="space-y-5">
+              <div>
+                <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-2">Sicil No / Kullanıcı ID *</label>
+                <input className="w-full bg-[#0f172a] border border-white/10 rounded-2xl p-4 text-white font-bold focus:border-blue-500 outline-none"
+                  value={newUser.userId} onChange={e => setNewUser({...newUser, userId: e.target.value})} placeholder="ör: LDAP-205 veya 0505..." />
+              </div>
+              <div>
+                <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-2">Ad Soyad *</label>
+                <input className="w-full bg-[#0f172a] border border-white/10 rounded-2xl p-4 text-white font-bold focus:border-blue-500 outline-none"
+                  value={newUser.name} onChange={e => setNewUser({...newUser, name: e.target.value})} placeholder="Adı Soyadı" />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-2">Departman</label>
+                  <input className="w-full bg-[#0f172a] border border-white/10 rounded-2xl p-4 text-white font-bold focus:border-blue-500 outline-none"
+                    value={newUser.department} onChange={e => setNewUser({...newUser, department: e.target.value})} placeholder="BT Müdürlüğü" />
+                </div>
+                <div>
+                  <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-2">Yetki</label>
+                  <select className="w-full bg-[#0f172a] border border-white/10 rounded-2xl p-4 text-white font-bold outline-none"
+                    value={newUser.role} onChange={e => setNewUser({...newUser, role: e.target.value})}>
+                    <option value="Personel">Personel</option>
+                    <option value="Yönetici">Yönetici</option>
+                    <option value="Admin">Admin</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              <button disabled={saving || !newUser.userId || !newUser.name} onClick={handleAddUser}
+                className="flex-1 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-black py-4 rounded-2xl transition-all shadow-xl shadow-blue-500/30">
+                {saving ? 'Kaydediliyor...' : 'PERSONEL EKLE'}
+              </button>
+              <button onClick={() => setShowAddModal(false)} className="px-10 py-4 bg-slate-800 text-slate-400 font-black rounded-2xl hover:bg-slate-700 transition-all">
+                İPTAL
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

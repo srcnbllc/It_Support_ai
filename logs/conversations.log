@@ -31,3 +31,8 @@
 {"user":"Ahmet Yılmaz","message":"nasılsın","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-15T09:29:15.125Z"}
 {"user":"Ahmet Yılmaz","message":"bilgi teknolojileri prosedürleri nelerdir","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-15T09:29:34.109Z"}
 {"user":"Ahmet Yılmaz","message":"boğaziçi uygulama yetki matrisi hakkında özet bilgiler ver","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-15T09:38:19.697Z"}
+{"user":"Ahmet Yılmaz","message":"selamlar","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-16T06:13:58.313Z"}
+{"user":"Ahmet Yılmaz","message":"bt destek","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-16T06:14:09.528Z"}
+{"user":"Ahmet Yılmaz","message":"1","response":" ","category":"LLM","resolved":true,"layer":5,"confidence":0.5,"tokenUsage":1,"timestamp":"2026-04-16T06:16:34.049Z"}
+{"user":"Ahmet Yılmaz","message":"selamlar","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-16T06:25:38.565Z"}
+{"user":"Ahmet Yılmaz","message":"bt destek","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-16T06:25:48.409Z"}

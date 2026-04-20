@@ -13,7 +13,7 @@ const { getActiveSessionCount, dumpMemoryLogs } = require('../core/contextEngine
 const { clearCache } = require('../core/responseEngine');
 const { getDepartments, addDepartment, deleteDepartment } = require('../services/departmentService');
 
-const configFile = path.join(__dirname, '../../config/config.json');
+const configFile = path.join(__dirname, '../database/config.json');
 const docsDir = path.join(__dirname, '../../knowledge/documents');
 
 // Setup Multer for Document Uploads
@@ -40,6 +40,20 @@ router.get('/users', (req, res) => {
     const usersFile = path.join(__dirname, '../../knowledge/users.json');
     const data = fs.readFileSync(usersFile, 'utf8');
     res.json(JSON.parse(data || '{}'));
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Delete a single user
+router.delete('/users/:userId', (req, res) => {
+  try {
+    const usersFile = path.join(__dirname, '../../knowledge/users.json');
+    const data = JSON.parse(fs.readFileSync(usersFile, 'utf8') || '{}');
+    delete data[req.params.userId];
+    fs.writeFileSync(usersFile, JSON.stringify(data, null, 2));
+    logAudit('USER_DELETE', 'Admin', { userId: req.params.userId });
+    res.json({ message: "Kullanıcı silindi." });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -214,10 +228,16 @@ router.delete('/documents/:name', (req, res) => {
 });
 
 // 6. AI CONTROL & CONFIG
-router.get('/config', (req, res) => { res.json(config); });
+router.get('/config', (req, res) => {
+  try {
+    const data = fs.existsSync(configFile) ? JSON.parse(fs.readFileSync(configFile, 'utf8') || '{}') : {};
+    res.json(data);
+  } catch (err) { res.status(500).json({ error: err.message }); }
+});
 router.post('/config', (req, res) => {
   try {
-    const newConfig = { ...config, ...req.body };
+    const existing = fs.existsSync(configFile) ? JSON.parse(fs.readFileSync(configFile, 'utf8') || '{}') : {};
+    const newConfig = { ...existing, ...req.body };
     fs.writeFileSync(configFile, JSON.stringify(newConfig, null, 2));
     logAudit('CONFIG_UPDATE', 'Admin', newConfig);
     res.json({ message: "Konfigürasyon güncellendi.", config: newConfig });
@@ -453,14 +473,20 @@ router.put('/document/content/:name', async (req, res) => {
 });
 
 // 14. UNITS (Birimler)
-const unitsFile = path.join(__dirname, '../../backend/database/units.json');
+const unitsFile = path.join(__dirname, '../database/units.json');
 router.get('/units', (req, res) => {
   try { res.json(JSON.parse(fs.readFileSync(unitsFile, 'utf8') || '[]')); } catch (e) { res.json([]); }
 });
 router.post('/units', (req, res) => {
   try {
     const units = JSON.parse(fs.readFileSync(unitsFile, 'utf8') || '[]');
-    const newUnit = req.body;
+    const newUnit = { ...req.body };
+    // Normalize parentId to number or null to avoid type mismatch in tree rendering
+    if (newUnit.parentId !== null && newUnit.parentId !== undefined && newUnit.parentId !== '') {
+      newUnit.parentId = Number(newUnit.parentId);
+    } else {
+      newUnit.parentId = null;
+    }
     
     if (newUnit.id) {
       const idx = units.findIndex(u => u.id === newUnit.id);
@@ -504,7 +530,7 @@ router.delete('/units/:id', (req, res) => {
 });
 
 // 15. INTEGRATIONS & DB CONNECTORS
-const integrationsFile = path.join(__dirname, '../../backend/database/integrations.json');
+const integrationsFile = path.join(__dirname, '../database/integrations.json');
 router.get('/integrations', (req, res) => {
   try { res.json(JSON.parse(fs.readFileSync(integrationsFile, 'utf8') || '[]')); } catch (e) { res.json([]); }
 });
@@ -526,7 +552,7 @@ router.delete('/integrations/:id', (req, res) => {
 });
 
 // 16. API NAVIGATOR
-const apiDefsFile = path.join(__dirname, '../../backend/database/api_defs.json');
+const apiDefsFile = path.join(__dirname, '../database/api_defs.json');
 router.get('/api-defs', (req, res) => {
   try { res.json(JSON.parse(fs.readFileSync(apiDefsFile, 'utf8') || '[]')); } catch (e) { res.json([]); }
 });
@@ -548,7 +574,7 @@ router.delete('/api-defs/:id', (req, res) => {
 });
 
 // 17. ORG CHART
-const orgChartFile = path.join(__dirname, '../../backend/database/org_chart.json');
+const orgChartFile = path.join(__dirname, '../database/org_chart.json');
 router.get('/org-chart', (req, res) => {
   try { res.json(JSON.parse(fs.readFileSync(orgChartFile, 'utf8') || '{}')); } catch (e) { res.json({}); }
 });
@@ -601,26 +627,10 @@ router.post('/test-db-connection', async (req, res) => {
 
 
 
-// 16. CONFIG (Global Settings / WhatsApp)
-const appConfigFile = path.join(__dirname, '../../backend/database/config.json');
-router.get('/config', (req, res) => {
-  try { res.json(JSON.parse(fs.readFileSync(appConfigFile, 'utf8') || '{}')); } catch (e) { res.json({}); }
-});
-
-router.post('/config', (req, res) => {
-  try {
-    const configData = JSON.parse(fs.readFileSync(appConfigFile, 'utf8') || '{}');
-    const update = req.body;
-    const merged = { ...configData, ...update };
-    fs.writeFileSync(appConfigFile, JSON.stringify(merged, null, 2));
-    res.json({ success: true, message: "Yapılandırma güncellendi." });
-  } catch (err) { res.status(500).json({ error: err.message }); }
-});
-
 // 17. ANALYTICS (For Reports Page)
 router.get('/analytics', (req, res) => {
     try {
-        const historyFile = path.join(__dirname, '../../backend/database/chat_history.json');
+        const historyFile = path.join(__dirname, '../database/chat_history.json');
         let sessionCount = 0;
         let totalMessages = 0;
         

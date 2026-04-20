@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { 
     MessageSquare, Settings, Save, Shield, CheckCircle, 
-    RefreshCw, Smartphone, Key, Globe, Activity, X, AlertCircle 
+    RefreshCw, Smartphone, Key, Globe, Activity, X, AlertCircle, Info
 } from "lucide-react";
 
 const API = '/admin';
