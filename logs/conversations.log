@@ -36,3 +36,9 @@
 {"user":"Ahmet Yılmaz","message":"1","response":" ","category":"LLM","resolved":true,"layer":5,"confidence":0.5,"tokenUsage":1,"timestamp":"2026-04-16T06:16:34.049Z"}
 {"user":"Ahmet Yılmaz","message":"selamlar","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-16T06:25:38.565Z"}
 {"user":"Ahmet Yılmaz","message":"bt destek","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-16T06:25:48.409Z"}
+{"user":"Ahmet Yılmaz","message":"Selam, nasılsın? Bana kendini anlat.","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-20T09:25:10.735Z"}
+{"user":"Ahmet Yılmaz","message":"Selam, nasılsın? Bana kendini anlat.","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-20T09:25:18.748Z"}
+{"user":"Ahmet Yılmaz","message":"selamlar","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-20T09:26:10.867Z"}
+{"user":"Ahmet Yılmaz","message":"nasılsını","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-20T09:26:18.732Z"}
+{"user":"Ahmet Yılmaz","message":"nasılsın","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-20T09:26:24.641Z"}
+{"user":"Ahmet Yılmaz","message":"bana kendini anlat","response":"","category":"Kural","resolved":true,"layer":1,"confidence":1,"tokenUsage":0,"timestamp":"2026-04-20T09:26:32.521Z"}

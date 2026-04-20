@@ -4,30 +4,24 @@
  */
 
 const rules = [
-  // Small Talk / Günlük Sohbet
+  // Hızlı Oryantasyon & Tanışma (Sıfır Gecikme)
   {
-    keywords: ['nasılsın', 'nasıl gidiyor', 'keyfin nasıl'],
+    keywords: ['merhaba', 'selam', 'hey', 'günaydın', 'nasılsın', 'nasilsin'],
     actions: [],
-    confidence: 0.95,
-    solution: "Harikayım, teşekkürler! Boğaziçi Yönetim BT Asistanı olarak size yardımcı olmak için buradayım. Bugün ne yapabilirim?"
+    confidence: 0.98,
+    solution: "Merhaba! 😊 Ben **BT Pozitif AI**. Sistemlerin tıkır tıkır çalışmasını sağlayan kişisel şirket asistanınızım. Harika hissediyorum! Sizin için yapabileceğim bir şey var mı?\n\n💡 *Hızlı Bilgi için bana yazın: 'Şifremi unuttum', 'Oryantasyon nedir', 'VPN bağlanmıyor'*."
   },
   {
-    keywords: ['neredesin', 'nerelisin', 'kimsin'],
-    actions: [],
-    confidence: 0.95,
-    solution: "İstanbul Büyükşehir Belediyesi iştiraki olan Boğaziçi Yönetim bünyesinde geliştirilmiş bir yapay zekayım. Fiziksel olarak sunucularımızda, ruhen her zaman yanınızdayım! 😊"
+    keywords: ['anlat', 'ne yapabilirsin', 'kimsin', 'nesin', 'amaç', 'amacın', 'özellik', 'özelliklerin'],
+    actions: ['kendini', 'bana', 'nedir', 'neler'],
+    confidence: 0.98,
+    solution: "Ben Boğaziçi Yönetim'in **Kişisel Şirket Asistanı ve Oryantasyon Rehberi**yim!\n\nAmacım; şirket içi bilgiye anında ulaşmanızı sağlamak, yeni personelin adaptasyonunu hızlandırmak (oryantasyon) ve günlük işlerinizde size bir kısayol aracı olmaktır.\n\n🚀 **Neler yapabilirim?**\n- 🖥️ **BT Destek:** İnternet, VPN, donanım veya şifre sorunlarınıza çözüm sunarım.\n- 🏢 **Kurumsal Bilgi:** Şirket içi süreçler, dokümanlar ve organizasyon yapısı hakkında bilgi veririm.\n- 📦 **Zimmet & Bilet:** Destek kaydı (ticket) açma ve zimmet sorgulama süreçlerinize rehberlik ederim.\n\nSorunuzu hızlıca yazın, destek olayım! ⚡"
   },
   {
-    keywords: ['merhaba', 'selam', 'hey', 'günaydın', 'iyi günler', 'iyi akşamlar'],
-    actions: [],
-    confidence: 0.95,
-    solution: "Merhaba! Ben **BT Pozitif AI**, Boğaziçi Yönetim'in kurumsal yapay zeka asistanıyım. Size nasıl yardımcı olabilirim?\n\n💻 BT Destek · 🏢 Kurumsal Bilgi · 📜 İdari İşler · 🔍 Zimmet Sorgu"
-  },
-  {
-    keywords: ['teşekkür', 'tesekkur', 'sağ ol', 'eyvallah', 'thank'],
-    actions: [],
-    confidence: 0.95,
-    solution: "Rica ederim! Başka bir konuda yardıma ihtiyacınız olursa her zaman buradayım. İyi çalışmalar! 🙂"
+    keywords: ['fıkra', 'espri', 'komik'],
+    actions: ['anlat', 'yap', 'söyle'],
+    confidence: 0.98,
+    solution: "Ah, BT dünyasında işler her zaman ciddi olmak zorunda değil! 🤓\n\n'Bir yazılımcı markete gider.\nEşi ona: 'Bir şişe süt al, eğer yumurta varsa 6 tane al' der.\nYazılımcı eve 6 şişe sütle döner!' 🖥️ 🥚\n\nUmarım yüzünüzde ufak bir tebessüm oluşturmuştur. Şimdi, işlerimizle alakalı bir konuda yardımcı olabilir miyim?"
   },
 
   // Şifre & Hesap

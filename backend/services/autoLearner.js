@@ -75,7 +75,7 @@ async function processMissingKnowledge() {
   const { getFailedQueries, resolveFailedQuery } = require('./logService');
   const failedQueries = getFailedQueries(100);
   
-  if (failedQueries.length < 3) return; // Analiz için yeterli veri yok
+  if (failedQueries.length < 1) return; // Analiz için yeterli veri yok
 
   console.log(`[AUTO-LEARNER] ${failedQueries.length} adet cevapsız soru analiz ediliyor...`);
 

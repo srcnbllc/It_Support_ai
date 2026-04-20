@@ -61,7 +61,7 @@ async function askLLM(prompt, maxRetries = 2) {
           prompt,
           stream: false, // Non-streaming
           options: {
-            temperature: config.temperature || 0.3,
+            temperature: config.temperature || 0.6,
             num_predict: config.maxTokens || 400
           }
         }, { timeout: 120000 });
@@ -92,7 +92,7 @@ async function askLLMStream(prompt, onChunk, maxRetries = 2) {
           prompt,
           stream: true, // Akış aktif
           options: {
-            temperature: config.temperature || 0.3,
+            temperature: config.temperature || 0.6,
             num_predict: config.maxTokens || 400
           }
         }, { responseType: 'stream', timeout: 120000 });

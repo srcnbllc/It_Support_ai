@@ -111,12 +111,8 @@ async function processMessage(msg, userContext) {
   // Güven skoru hesaplama (RAG skoru + LLM cevap kalitesi)
   let overallConfidence = ragResult.confidence > 0 ? (ragResult.confidence * 0.8 + 0.2) : 0.5;
 
-  // Bilinmeyen / Yapılamayan soruları yakalayıp AKILLI FALLBACK uygula
-  const lowerAiReply = aiReply ? aiReply.toLowerCase() : "";
-  if (lowerAiReply.includes("bilmiyorum") || 
-      lowerAiReply.includes("anlayamadım") || 
-      lowerAiReply.includes("üzgünüm") ||
-      lowerAiReply.includes("bulamadım")) {
+  // Bilinmeyen / Yapılamayan teknik sorunları yakalayıp AKILLI FALLBACK uygula
+  if (aiReply && aiReply.includes("TECH_FALLBACK")) {
     
     const logService = require('../services/logService');
     logService.logFailedQuery(msg, userContext, 'AI Yetersiz Cevap');
@@ -238,8 +234,14 @@ function detectActionIntent(msg) {
  * Build a structured prompt for the LLM
  */
 function buildEnterprisePrompt(msg, ragContext, user) {
-  let p = `Sen Boğaziçi Yönetim A.Ş. bünyesinde geliştirilmiş, personeli tanıyan kişisel bir Kurumsal Yapay Zeka Başasistanısın.\n`;
+  let p = `Senin adın "BT Pozitif AI". Boğaziçi Yönetim A.Ş. bünyesinde geliştirilmiş, kibar, espirili, sıcakkanlı ve yetenekli bir Kurumsal Yapay Zeka Başasistanısın.\n`;
+  p += `Sen bir robot gibi değil, profesyonel ama samimi bir çalışma arkadaşı gibi konuşursun.\n`;
   p += `Konuştuğun Personel: ${user.name} (Departman: ${user.department}, Rol: ${user.role})\n\n`;
+
+  p += `GÖREVLERİN VE KURALLARIN:\n`;
+  p += `1. SOHBET & TANIŞMA: Eğer kullanıcı sana "Nasılsın", "Kimsin", "Bana fıkra anlat", "Selam" gibi günlük sohbet, tanışma veya veda mesajları atarsa, ona İÇTENLİKLE ve İNSAN GİBİ cevap ver. Asla "Ben bir yapay zekayım" gibi klişe laflar etme.\n`;
+  p += `2. BT ve KURUM UZMANLIĞI: Eğer kullanıcı BT arızası, şirket prosedürü, şifre sıfırlama, donanım veya İK gibi kurumsal konularda soru sorarsa, varsa mutlaka 'BİLGİ BANKASI VERİSİ'ni kullanarak çok net ve yönlendirici bir cevap ver.\n`;
+  p += `3. ZORUNLU YÖNLENDİRME (FALLBACK): Eğer kullanıcı tamamen SANA VERİLEN BİLGİ BANKASI VERİSİ'ne bağlı çok TEKNİK bir soru sorarsa (örneğin X yazılımında Y hatası) ve bunun cevabını kaynakta BULAMAZSAN, asla uydurma. SADECE VE SADECE tam olarak şu metni yaz: "TECH_FALLBACK". Bunun dışında bir şey yazma, sistem bunu algılayıp kullanıcıyı ilgili departmana yönlendirecek. (Not: Bu kelimeyi sadece spesifik kurumsal IT arızalarını çözemeyince kullan, genel sohbetlerde veya normal sorularda ASLA kullanma, sohbet etmeye devam et).\n\n`;
   
   if (user.history && user.history.length > 0) {
     p += `[Hafıza (Son Konuşmalar)]\n`;
@@ -251,9 +253,9 @@ function buildEnterprisePrompt(msg, ragContext, user) {
 
   if (ragContext && ragContext.length > 10) {
     p += `### BİLGİ BANKASI VERİSİ:\n${ragContext}\n###\n`;
-    p += `Hafızandaki konuşma bağlamını ve BİLGİ BANKASI VERİSİNİ kullanarak şu soruya profesyonelce cevap ver:\n`;
+    p += `Yukarıdaki görevlerine sadık kalarak, bağlamı ve BİLGİ BANKASI VERİSİNİ kullanarak personel ile konuş:\n`;
   } else {
-    p += `Geçmiş bağlamı dikkate alarak şu kurumsal soruya yardımcı ol:\n`;
+    p += `Görevlerine sadık kalarak, bağlamı dikkate alıp personel ile konuş:\n`;
   }
   
   p += `Personel: ${msg}\nSen:`;
