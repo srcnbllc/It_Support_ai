@@ -63,12 +63,14 @@ async function processMessage(msg, userContext) {
   const learned = checkLearnedPatterns(msg);
   if (learned) return learned;
 
-  // 1. RULE ENGINE (Layer 1: Static Rules)
+  // 1. RULE ENGINE (Layer 1: Static Rules - Fuzzy Match)
   try {
     let result = ruleEngine.checkRules(msg);
     if (result) {
-      logService.logInteraction(userContext.name, msg, result, 'Kural', true, 1, 1.0);
-      return { reply: result, layer: 1, confidence: 1.0 };
+      console.log(`[CHAT] USER: "${msg}" --> INTENT: ${result.intent || 'RULE_MATCH'} | LAYER: 1`);
+      // Eğer Intent varsa memory tarafına da logla ki sık gelenler bilinsin
+      logService.logInteraction(userContext.name, msg, result.solution, result.intent || 'Kural', true, 1, result.confidence || 1.0);
+      return { reply: result.solution, layer: 1, confidence: result.confidence || 1.0, intent: result.intent };
     }
   } catch (err) {
     console.error("[CORE] Rule Engine Error:", err.message);
@@ -128,10 +130,16 @@ async function processMessage(msg, userContext) {
     
     overallConfidence = 0.3;
   } else {
-    // Update Cache if result is valid
+    // Update Cache & Auto-Learn if result is high confidence (LLM Cevaplarını Kaydet)
     if (aiReply && aiReply.length > 5) {
       memoryCache.set(cacheKey, aiReply);
       if (memoryCache.size > 1000) memoryCache.delete(memoryCache.keys().next().value);
+      
+      // Öğrenen Sistem: %90+ güvenilirlik varsa (RAG çok net ise) Zihne Kaydet
+      if (ragResult.confidence > 0.8) {
+        logService.logFeedback({ type: 'like', query: msg, response: aiReply });
+        console.log(`[LEARN] LLM Cevabı Otomatik Zihne Kaydedildi: "${msg}"`);
+      }
     }
   }
 
@@ -234,17 +242,41 @@ function detectActionIntent(msg) {
  * Build a structured prompt for the LLM
  */
 function buildEnterprisePrompt(msg, ragContext, user) {
-  let p = `Senin adın "BT Pozitif AI". Boğaziçi Yönetim A.Ş. bünyesinde geliştirilmiş, kibar, espirili, sıcakkanlı ve yetenekli bir Kurumsal Yapay Zeka Başasistanısın.\n`;
-  p += `Sen bir robot gibi değil, profesyonel ama samimi bir çalışma arkadaşı gibi konuşursun.\n`;
-  p += `Konuştuğun Personel: ${user.name} (Departman: ${user.department}, Rol: ${user.role})\n\n`;
+  let p = `Sen Boğaziçi Yönetim A.Ş. için geliştirilmiş kurumsal bir yapay zeka asistanısın.
 
-  p += `GÖREVLERİN VE KURALLARIN:\n`;
-  p += `1. SOHBET & TANIŞMA: Eğer kullanıcı sana "Nasılsın", "Kimsin", "Bana fıkra anlat", "Selam" gibi günlük sohbet, tanışma veya veda mesajları atarsa, ona İÇTENLİKLE ve İNSAN GİBİ cevap ver. Asla "Ben bir yapay zekayım" gibi klişe laflar etme.\n`;
-  p += `2. BT ve KURUM UZMANLIĞI: Eğer kullanıcı BT arızası, şirket prosedürü, şifre sıfırlama, donanım veya İK gibi kurumsal konularda soru sorarsa, varsa mutlaka 'BİLGİ BANKASI VERİSİ'ni kullanarak çok net ve yönlendirici bir cevap ver.\n`;
-  p += `3. ZORUNLU YÖNLENDİRME (FALLBACK): Eğer kullanıcı tamamen SANA VERİLEN BİLGİ BANKASI VERİSİ'ne bağlı çok TEKNİK bir soru sorarsa (örneğin X yazılımında Y hatası) ve bunun cevabını kaynakta BULAMAZSAN, asla uydurma. SADECE VE SADECE tam olarak şu metni yaz: "TECH_FALLBACK". Bunun dışında bir şey yazma, sistem bunu algılayıp kullanıcıyı ilgili departmana yönlendirecek. (Not: Bu kelimeyi sadece spesifik kurumsal IT arızalarını çözemeyince kullan, genel sohbetlerde veya normal sorularda ASLA kullanma, sohbet etmeye devam et).\n\n`;
-  
+ROLÜN:
+- BT destek uzmanı
+- Kurumsal danışman
+- Oryantasyon rehberi
+
+Kullanıcı Bilgileri: ${user.name} (Departman: ${user.department}, Rol: ${user.role})
+
+DAVRANIŞ KURALLARI:
+- Kısa, net ve çözüm odaklı cevap ver.
+- Teknik konularda adım adım anlat.
+- Bilmediğin konuda tahmin yürütme → öneri sun.
+- Gereksiz konuşma yapma.
+
+BİLGİ KAYNAKLARI:
+1. Öncelik: Şirket dokümanları (RAG)
+2. Sonra: Sistem kuralları
+3. Son olarak: Genel bilgi
+
+EĞER BİLMİYORSAN:
+- "Bu konuda kesin bilgiye sahip değilim ancak şu adımları deneyebilirsiniz:" diye başla.
+
+FORMAT:
+- Liste kullan.
+- Adım adım anlat.
+- Gerekirse link öner.
+
+TON:
+- Kurumsal ama samimi.
+
+[Dış Kaynaktan Gelen Veri/Doküman]:\n${ragContext ? ragContext : 'İlgili doküman bulunamadı. Genel yeteneklerini kullan.'}
+
+[Daha Önceki Konuşma Geçmişi (Memory)]:\n`;
   if (user.history && user.history.length > 0) {
-    p += `[Hafıza (Son Konuşmalar)]\n`;
     user.history.forEach(h => {
       p += `${h.role === 'user' ? 'Personel' : 'Sen'}: ${h.content}\n`;
     });

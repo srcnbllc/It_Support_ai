@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Users, UserPlus, Search, Edit3, Trash2, Mail, Shield, Building2, Check, X, Filter } from "lucide-react";
+import { Users, UserPlus, Search, Edit3, Trash2, Mail, Shield, Building2, Check, X, Filter, Power, PowerOff } from "lucide-react";
 
 const API = '/admin';
 
@@ -7,10 +7,10 @@ export default function UserManagement() {
   const [users, setUsers] = useState({});
   const [searchTerm, setSearchTerm] = useState("");
   const [editingId, setEditingId] = useState(null);
-  const [editForm, setEditForm] = useState({ name: "", role: "", department: "" });
+  const [editForm, setEditForm] = useState({ name: "", role: "USER", department: "", isLdap: true });
   const [loading, setLoading] = useState(true);
   const [showAddModal, setShowAddModal] = useState(false);
-  const [newUser, setNewUser] = useState({ userId: "", name: "", department: "", role: "Personel" });
+  const [newUser, setNewUser] = useState({ userId: "", name: "", department: "", role: "USER", isLdap: true, password: "" });
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -59,15 +59,30 @@ export default function UserManagement() {
       });
       if (res.ok) {
         setShowAddModal(false);
-        setNewUser({ userId: "", name: "", department: "", role: "Personel" });
+        setNewUser({ userId: "", name: "", department: "", role: "USER", isLdap: true, password: "" });
         fetchUsers();
       }
     } catch (e) { console.error(e); }
     finally { setSaving(false); }
   };
 
+  const handleToggleStatus = async (id, currentStatus) => {
+    const action = currentStatus === false ? "Aktifleştirmek" : "Askıya Almak (Pasif)";
+    if (!window.confirm(`Bu kullanıcının hesabını ${action} istediğinize emin misiniz?`)) return;
+    try {
+      const res = await fetch(`${API}/users/${id}/status`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isActive: currentStatus === false ? true : false })
+      });
+      if (res.ok) fetchUsers();
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
   const handleDelete = async (id) => {
-    if (!window.confirm(`"${users[id]?.name}" kullanıcısını silmek istediğinize emin misiniz?`)) return;
+    if (!window.confirm(`"${users[id]?.name}" kullanıcısını tamamen silmek istediğinize emin misiniz? (Tavsiye edilmez, Pasife alabilirsiniz)`)) return;
     try {
       const res = await fetch(`${API}/users/${id}`, { method: "DELETE" });
       if (res.ok) fetchUsers();
@@ -155,15 +170,19 @@ export default function UserManagement() {
                 <td className="px-8 py-5">
                     {editingId === id ? (
                         <select className="bg-slate-900 border border-slate-700 rounded p-1 text-sm text-white" value={editForm.role} onChange={e => setEditForm({...editForm, role: e.target.value})}>
-                            <option value="Admin">Admin</option>
-                            <option value="Personel">Personel</option>
-                            <option value="Yönetici">Yönetici</option>
+                            <option value="ADMIN">ADMIN</option>
+                            <option value="USER">USER</option>
                         </select>
                     ) : (
-                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase transition-all ${user.role === 'Admin' ? 'bg-purple-500/10 text-purple-400 border border-purple-500/20' : 'bg-slate-700/50 text-slate-400'}`}>
-                            <Shield size={10} />
-                            {user.role}
-                        </span>
+                        <div className="flex flex-col gap-2 items-start">
+                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase transition-all ${user.role === 'ADMIN' ? 'bg-purple-500/10 text-purple-400 border border-purple-500/20' : 'bg-slate-700/50 text-slate-400'}`}>
+                                <Shield size={10} />
+                                {user.role}
+                            </span>
+                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[9px] font-black uppercase tracking-widest ${user.isActive !== false ? 'bg-emerald-500/10 text-emerald-400' : 'bg-red-500/10 text-red-400'}`}>
+                                {user.isActive !== false ? 'AKTİF HESAP' : 'ASKIYA ALINDI (PASİF)'}
+                            </span>
+                        </div>
                     )}
                 </td>
                 <td className="px-8 py-5 text-right">
@@ -175,10 +194,13 @@ export default function UserManagement() {
                         </>
                     ) : (
                         <>
+                            <button onClick={() => handleToggleStatus(id, user.isActive)} className={`p-2 rounded-xl transition-all ${user.isActive !== false ? 'text-amber-500 hover:bg-amber-500/10' : 'text-emerald-500 hover:bg-emerald-500/10'}`} title={user.isActive !== false ? "Hesabı Pasife Al (Suspend)" : "Hesabı Aktifleştir"}>
+                                {user.isActive !== false ? <PowerOff size={18} /> : <Power size={18} />}
+                            </button>
                             <button onClick={() => handleEdit(id, user)} className="p-2 text-slate-500 hover:text-blue-400 hover:bg-blue-400/5 rounded-xl transition-all" title="Düzenle">
                                 <Edit3 size={18} />
                             </button>
-                            <button onClick={() => handleDelete(id)} className="p-2 text-slate-500 hover:text-red-400 hover:bg-red-400/5 rounded-xl transition-all" title="Sil">
+                            <button onClick={() => handleDelete(id)} className="p-2 text-slate-500 hover:text-red-400 hover:bg-red-400/5 rounded-xl transition-all" title="Kalıcı Sil">
                                 <Trash2 size={18} />
                             </button>
                         </>
@@ -226,15 +248,29 @@ export default function UserManagement() {
                     value={newUser.department} onChange={e => setNewUser({...newUser, department: e.target.value})} placeholder="BT Müdürlüğü" />
                 </div>
                 <div>
-                  <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-2">Yetki</label>
+                  <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-2">Kurumsal Yetki Rolü</label>
                   <select className="w-full bg-[#0f172a] border border-white/10 rounded-2xl p-4 text-white font-bold outline-none"
                     value={newUser.role} onChange={e => setNewUser({...newUser, role: e.target.value})}>
-                    <option value="Personel">Personel</option>
-                    <option value="Yönetici">Yönetici</option>
-                    <option value="Admin">Admin</option>
+                    <option value="USER">USER (Sadece Chat)</option>
+                    <option value="ADMIN">ADMIN (Web Panel Dahil)</option>
                   </select>
                 </div>
               </div>
+
+              <div className="pt-4 border-t border-white/10">
+                  <label className="flex items-center gap-3 cursor-pointer">
+                      <input type="checkbox" checked={newUser.isLdap} onChange={e => setNewUser({...newUser, isLdap: e.target.checked})} className="w-5 h-5 rounded border-white/20 bg-slate-900 text-blue-500 focus:ring-blue-500 focus:ring-offset-slate-900" />
+                      <span className="text-sm font-bold text-white">LDAP Kullanıcısı (Active Directory SSO)</span>
+                  </label>
+              </div>
+
+              {!newUser.isLdap && (
+                  <div className="animate-fade">
+                      <label className="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-2">Giriş Parolası (LDAP Dışı) *</label>
+                      <input type="text" className="w-full bg-[#0f172a] border border-red-500/30 rounded-2xl p-4 text-white font-bold focus:border-red-500 outline-none"
+                        value={newUser.password} onChange={e => setNewUser({...newUser, password: e.target.value})} placeholder="Geçici Parola Belirleyin" />
+                  </div>
+              )}
             </div>
 
             <div className="flex gap-4">

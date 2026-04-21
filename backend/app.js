@@ -12,6 +12,8 @@ const { initScheduler } = require('./schedulers/ragScheduler');
 const { connectDB } = require('./database/index');
 const adminRoutes = require('./routes/adminRoutes');
 const messageRoutes = require('./routes/messageRoutes');
+const authRoutes = require('./routes/authRoutes');
+const webhookRoutes = require('./routes/webhookRoutes');
 
 // App Initialization
 const app = express();
@@ -21,6 +23,7 @@ const PORT = process.env.PORT || 3000;
 connectDB();
 
 // Middleware
+const { auth } = require('./middleware/auth');
 app.use(cors({
   origin: '*',
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
@@ -33,6 +36,9 @@ app.use((req, res, next) => {
 });
 app.use(express.static(path.join(__dirname, 'public')));
 
+// AUTH & WEBHOOK ROUTES
+app.use('/api', authRoutes); // /api/login
+app.use('/api/webhooks', webhookRoutes);
 /**
  * CORE API: Main Chat Entry Point
  */

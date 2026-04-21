@@ -226,59 +226,171 @@ const rules = [
     actions: ["göster", "nedir", "kim nerede", "şeması"],
     solution: "🏢 **Boğaziçi Yönetim Organizasyon Şeması:**\n\nKurumsal hiyerarşiyi, hangi birimin kime bağlı olduğunu ve departman yöneticilerini görmek için yönetim panelindeki **'Departmanlar & Şema'** bölümünü ziyaret edebilirsiniz.\n\nEğer spesifik bir yöneticinin veya departmanın iletişim bilgisini arıyorsanız, lütfen adını yazarak tekrar sorun.",
     confidence: 1.0
+  },
+  {
+    keywords: ["yazıcı", "printer", "tarayıcı", "toner", "scanner", "kağıt", "çalışmıyor", "baskı"],
+    actions: [],
+    solution: "🖨️ **Yazıcı ve Tarayıcı Sorunları:**\n\n1. Yazıcının açık olduğundan ve ağ kablosunun takılı olduğundan emin olun.\n2. Ekranda toner veya kağıt sıkışması uyarısı varsa, talimatları okuyun.\n3. Yazıcı ismi listelerde görünmüyorsa `\\\\print-server` üzerinden yeniden eşleyin.\n4. Sorun devam ediyorsa BT Destek masasından **'Donanım/Yazıcı'** kategorisinde bilet açın.",
+    confidence: 0.96
+  },
+  {
+    keywords: ["yavaş", "donuyor", "kasıyor", "performans", "ısınma"],
+    actions: [],
+    solution: "🐌 **Performans Sorunları (Yavaş Çalışma):**\n\n1. Lütfen bilgisayarınızı kapatıp **yeniden başlatın** (Uyku moduna almayın).\n2. Arka planda çalışan ağır uygulamaları veya çok sayıda tarayıcı sekmesini kapatın.\n3. Sorun kronikleştiyse BT birimine 'Performans/Yavaşlık' başlığıyla bildirin, uzaktan RAM/CPU analizi yapılsın.",
+    confidence: 0.92
+  },
+  {
+    keywords: ["antivirüs", "virüs", "güvenlik", "zararlı", "defender"],
+    actions: ["uyarı", "hata", "tehdit", "tarama"],
+    solution: "🛡️ **Güvenlik ve Antivirüs Uyarıları:**\n\nEkranda bir 'Tehdit / Zararlı Yazılım' uyarısı gördüyseniz:\n1. Bilgisayarınızı ağdan veya Wi-Fi'den koparın.\n2. Hiçbir dosyayı açmayın ve şifre girmeyin.\n3. Vakit kaybetmeden telefonla BT Servis Masasını arayarak acil durum bildirimi yapın.",
+    confidence: 0.98
+  },
+  {
+    keywords: ["uygulama", "yazılım", "program", "app", "çöktü", "hata", "kapanıyor"],
+    actions: [],
+    solution: "⚙️ **Yazılım ve Program Hataları:**\n\n1. Programı 'Görev Yöneticisi' üzerinden sonlandırıp yeniden açın.\n2. Alınan hatanın tam ekran görüntüsünü (PrintScreen veya Ekran Alıntısı Aracı ile) kopyalayın.\n3. Yardım Masası (Ticket) sistemine hatanın görselini ekleyerek arıza bildirin.",
+    confidence: 0.93
+  },
+  {
+    keywords: ["ortak", "klasör", "ağ sürücüsü", "network drive", "paylaşım"],
+    actions: ["erişim", "yok", "bulamıyorum", "bağlan"],
+    solution: "📁 **Ortak Klasöre (Network Drive) Erişim:**\n\n1. Kampüs/Ofis ağında olduğunuza veya VPN'e tam bağlı olduğunuza emin olun.\n2. Bilgisayarım -> Ağ Sürücüsüne Bağlan (Map Network Drive) seçeneğine tıklayın.\n3. Klasör adresi (örn: `\\\\files.bogazici.local\\Ortak`) olarak ilgili yolu girin.\n4. 'Erişiminiz reddedildi' diyorsa, Yöneticiniz aracılığıyla klasör yetki talebinde bulunun.",
+    confidence: 0.95
+  },
+  {
+    keywords: ["oltalama", "sahte", "spam", "şüpheli", "phishing"],
+    actions: ["eposta", "mail", "geldi", "tıklama"],
+    solution: "🎣 **Sahte/Şüpheli E-Posta Uyarısı:**\n\nTanımadığınız birinden, acil para, şifre değişikliği veya doğrulama talep eden bir mail aldıysanız:\n1. ASLA içindeki linklere **tıklamayın** ve ekleri açmayın.\n2. Maili direkt olarak `guvenlik@bogazici.com.tr` adresine yönlendirin.\n3. Göndereni engelleyip maili silin.",
+    confidence: 0.99
+  },
+  {
+    keywords: ["uzaktan", "anydesk", "teamviewer", "bağlan", "uzaktan destek"],
+    actions: [],
+    solution: "🤝 **Uzaktan Bağlantı Destek Araçları:**\n\nBT Destek Uzmanı sizinle bağlantı kurmak istediğinde, kurumsal standart olan 'Boğaziçi Remote Destek' uygulamasını açmanız istenecektir. \nLütfen ekranda beliren **9 haneli bağlantı ID**'sini ve geçici şifreyi personele iletin.\n\n*Not: IT personeli olduğunu teyit etmediğiniz hiç kimseye ID şifrenizi vermeyin.*",
+    confidence: 0.97
   }
 ];
 
 /**
+ * =========================================================
+ * 🔤 TEXT NORMALIZATION (FUZZY & SYNONYMS)
+ * =========================================================
+ */
+
+// Basit eş anlamlılar haritası (Genişletilebilir)
+const synonyms = {
+  vpn: ["vpn", "uzaktan", "remote", "dışarıdan", "tunnel", "anyconnect", "cisco"],
+  internet: ["internet", "wifi", "wi-fi", "ağ", "network", "baglanti"],
+  sifre: ["şifre", "sifre", "parola", "password", "sfir"],
+  mail: ["mail", "eposta", "outlook", "email", "e-posta"],
+  bilgisayar: ["pc", "bilgisayar", "laptop", "kasa", "donanım", "cihaz"],
+  yazici: ["yazıcı", "printer", "tarayıcı", "toner", "scanner", "çıktı", "baskı"],
+  destek: ["destek", "ticket", "talep", "arıza", "bilet", "helpdesk"],
+  zimmet: ["zimmet", "envanter", "üzerimdeki", "demirbaş", "ekipman"],
+  yavas: ["yavaş", "donuyor", "donma", "kasıyor", "performans", "ısınma"],
+  uygulama: ["uygulama", "yazılım", "program", "app", "çöktü"],
+  guvenlik: ["antivirüs", "virüs", "güvenlik", "zararlı", "defender"],
+  spam: ["oltalama", "sahte", "spam", "şüpheli", "phishing"],
+  ortak: ["ortak", "klasör", "fileserver", "paylaşım"]
+};
+
+/**
  * Simple Turkish Suffix Stripper for more robust keyword matching
- * Removes common suffixes like -lar, -ler, -da, -de, -in, -un, etc.
  */
 function stripTurkishSuffixes(text) {
   if (!text) return "";
-  // Removes common plural and case suffixes while keeping the root
-  // Note: This is an approximation for performance
   return text
-    .replace(/(lar|ler|da|de|ta|te|ın|in|un|ün|dan|den|tan|ten|ım|im|um|üm|ız|iz|uz|üz)$/i, '')
+    .replace(/(lar|ler|da|de|ta|te|ın|in|un|ün|dan|den|tan|ten|ım|im|um|üm|ız|iz|uz|üz|ım|sin|dir|dır)$/i, '')
     .trim();
 }
 
 /**
- * Enhanced rule checker with confidence scoring and suffix awareness
+ * Kelime genişletme (Eş anlamlıları havüza ekler)
+ */
+function expandWords(words) {
+  let expanded = [...words];
+  for (const word of words) {
+    for (const key in synonyms) {
+      if (synonyms[key].includes(word) && !expanded.includes(key)) {
+        expanded.push(...synonyms[key]);
+      }
+    }
+  }
+  return [...new Set(expanded)];
+}
+
+/**
+ * Simple Fuzzy Match (Typos toleransı için benzerlik ölçümü)
+ */
+function similarity(a, b) {
+  if (!a || !b) return 0;
+  let matches = 0;
+  for (let i = 0; i < Math.min(a.length, b.length); i++) {
+    if (a[i] === b[i]) matches++;
+  }
+  return matches / Math.max(a.length, b.length);
+}
+
+/**
+ * İntent Skoru Hesaplama (Bulanık Mantık kullanılarak)
+ */
+function calculateScore(words, rule) {
+  let score = 0;
+  for (const keyword of rule.keywords) {
+    const rootK = stripTurkishSuffixes(keyword.toLowerCase());
+    for (const word of words) {
+      // Birebir eşleşme, kök eşleşmesi veya Typo toleransı (> %75)
+      if (word.includes(keyword) || word === rootK || similarity(word, keyword) > 0.75) {
+        score += 1;
+      }
+    }
+  }
+  return score * (rule.confidence || 0.9);
+}
+
+/**
+ * Enhanced rule checker with FUZZY scoring and suffix awareness
  * @param {string} message
- * @param {object} context (optional, for future use)
- * @returns {{ solution, layer, confidence } | null}
+ * @param {object} context (optional)
+ * @returns {{ solution, layer, confidence, intent } | null}
  */
 function checkRules(message, context = {}) {
   const lowerMsg = message.toLowerCase().replace(/[^a-z0-9ğüşıöç ]/g, '');
-  const words = lowerMsg.split(/\s+/);
-  const rootWords = words.map(w => stripTurkishSuffixes(w));
+  let words = lowerMsg.split(/\s+/).map(w => stripTurkishSuffixes(w));
+  words = expandWords(words); // Eş anlamlıları çoğalt
+
+  let bestMatch = null;
+  let bestScore = 0;
 
   for (const rule of rules) {
-    // Check original words or root words
-    const keywordMatch = rule.keywords.some(k => {
-      const rootK = stripTurkishSuffixes(k.toLowerCase());
-      return lowerMsg.includes(k.toLowerCase()) || rootWords.includes(rootK);
-    });
+    let score = calculateScore(words, rule);
 
-    if (!keywordMatch) continue;
-
-    const hasActions = rule.actions && rule.actions.length > 0;
-    const actionMatch = !hasActions || rule.actions.some(a => {
-        const rootA = stripTurkishSuffixes(a.toLowerCase());
-        return lowerMsg.includes(a.toLowerCase()) || rootWords.includes(rootA);
-    });
-
-    if (actionMatch) {
-      return {
-        solution: rule.solution,
-        layer: 1,
-        confidence: rule.confidence || 0.9,
-        apiAction: rule.apiAction || null
-      };
+    // Eylemler (actions) varsa ekstra puan
+    if (rule.actions && rule.actions.length > 0) {
+      for (const action of rule.actions) {
+        if (words.some(w => w.includes(action) || similarity(w, action) > 0.75)) {
+          score += 0.5;
+        }
+      }
     }
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestMatch = rule;
+    }
+  }
+
+  // Eşik değeri (Fuzzy Treshold)
+  if (bestScore > 0.8 && bestMatch) {
+    return {
+      solution: bestMatch.solution,
+      layer: 1,
+      confidence: Math.min(bestScore / 3, 1),
+      intent: bestMatch.keywords[0].toUpperCase() // İlk kelimeyi Intent ismi farz edelim
+    };
   }
 
   return null;
 }
 
-module.exports = { checkRules, rules };
+module.exports = { checkRules, rules, similarity, expandWords };

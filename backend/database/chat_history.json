@@ -4,74 +4,34 @@
       {
         "role": "user",
         "content": "selamlar",
-        "timestamp": 1776677170866
+        "timestamp": 1776753634973
       },
       {
         "role": "assistant",
-        "content": {
-          "solution": "Merhaba! 😊 Ben **BT Pozitif AI**. Sistemlerin tıkır tıkır çalışmasını sağlayan kişisel şirket asistanınızım. Harika hissediyorum! Sizin için yapabileceğim bir şey var mı?\n\n💡 *Hızlı Bilgi için bana yazın: 'Şifremi unuttum', 'Oryantasyon nedir', 'VPN bağlanmıyor'*.",
-          "layer": 1,
-          "confidence": 0.98,
-          "apiAction": null
-        },
-        "timestamp": 1776677170867
-      },
-      {
-        "role": "user",
-        "content": "nasılsını",
-        "timestamp": 1776677178732
-      },
-      {
-        "role": "assistant",
-        "content": {
-          "solution": "Merhaba! 😊 Ben **BT Pozitif AI**. Sistemlerin tıkır tıkır çalışmasını sağlayan kişisel şirket asistanınızım. Harika hissediyorum! Sizin için yapabileceğim bir şey var mı?\n\n💡 *Hızlı Bilgi için bana yazın: 'Şifremi unuttum', 'Oryantasyon nedir', 'VPN bağlanmıyor'*.",
-          "layer": 1,
-          "confidence": 0.98,
-          "apiAction": null
-        },
-        "timestamp": 1776677178732
+        "content": "Merhaba! 😊 Ben **BT Pozitif AI**. Sistemlerin tıkır tıkır çalışmasını sağlayan kişisel şirket asistanınızım. Harika hissediyorum! Sizin için yapabileceğim bir şey var mı?\n\n💡 *Hızlı Bilgi için bana yazın: 'Şifremi unuttum', 'Oryantasyon nedir', 'VPN bağlanmıyor'*.",
+        "timestamp": 1776753634987
       },
       {
         "role": "user",
         "content": "nasılsın",
-        "timestamp": 1776677184641
+        "timestamp": 1776753639411
       },
       {
         "role": "assistant",
-        "content": {
-          "solution": "Merhaba! 😊 Ben **BT Pozitif AI**. Sistemlerin tıkır tıkır çalışmasını sağlayan kişisel şirket asistanınızım. Harika hissediyorum! Sizin için yapabileceğim bir şey var mı?\n\n💡 *Hızlı Bilgi için bana yazın: 'Şifremi unuttum', 'Oryantasyon nedir', 'VPN bağlanmıyor'*.",
-          "layer": 1,
-          "confidence": 0.98,
-          "apiAction": null
-        },
-        "timestamp": 1776677184641
+        "content": "Merhaba! 😊 Ben **BT Pozitif AI**. Sistemlerin tıkır tıkır çalışmasını sağlayan kişisel şirket asistanınızım. Harika hissediyorum! Sizin için yapabileceğim bir şey var mı?\n\n💡 *Hızlı Bilgi için bana yazın: 'Şifremi unuttum', 'Oryantasyon nedir', 'VPN bağlanmıyor'*.",
+        "timestamp": 1776753639413
       },
       {
         "role": "user",
-        "content": "bana kendini anlat",
-        "timestamp": 1776677192521
-      },
-      {
-        "role": "assistant",
-        "content": {
-          "solution": "Ben Boğaziçi Yönetim'in **Kişisel Şirket Asistanı ve Oryantasyon Rehberi**yim!\n\nAmacım; şirket içi bilgiye anında ulaşmanızı sağlamak, yeni personelin adaptasyonunu hızlandırmak (oryantasyon) ve günlük işlerinizde size bir kısayol aracı olmaktır.\n\n🚀 **Neler yapabilirim?**\n- 🖥️ **BT Destek:** İnternet, VPN, donanım veya şifre sorunlarınıza çözüm sunarım.\n- 🏢 **Kurumsal Bilgi:** Şirket içi süreçler, dokümanlar ve organizasyon yapısı hakkında bilgi veririm.\n- 📦 **Zimmet & Bilet:** Destek kaydı (ticket) açma ve zimmet sorgulama süreçlerinize rehberlik ederim.\n\nSorunuzu hızlıca yazın, destek olayım! ⚡",
-          "layer": 1,
-          "confidence": 0.98,
-          "apiAction": null
-        },
-        "timestamp": 1776677192522
+        "content": "kendini tantırmısın",
+        "timestamp": 1776753650544
       },
       {
         "role": "user",
-        "content": "neler yapabilirsin",
-        "timestamp": 1776677206155
-      },
-      {
-        "role": "user",
-        "content": "neler yapabilirsin",
-        "timestamp": 1776677326158
+        "content": "kendini tantırmısın",
+        "timestamp": 1776753770550
       }
     ],
-    "lastActive": 1776677326158
+    "lastActive": 1776753770550
   }
 }

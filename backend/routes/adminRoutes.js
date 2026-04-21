@@ -45,6 +45,54 @@ router.get('/users', (req, res) => {
   }
 });
 
+// Save or Update a User
+router.post('/users', (req, res) => {
+  try {
+    const { userId, name, department, role, isLdap, password } = req.body;
+    if (!userId) return res.status(400).json({ error: "A user ID is required." });
+
+    const usersFile = path.join(__dirname, '../../knowledge/users.json');
+    const data = JSON.parse(fs.readFileSync(usersFile, 'utf8') || '{}');
+    
+    data[userId] = {
+        name,
+        department,
+        role: role || 'USER',
+        isLdap: !!isLdap,
+        isActive: req.body.isActive !== undefined ? req.body.isActive : (data[userId] ? data[userId].isActive !== false : true),
+        // Yalnızca isLdap false ise şifreyi güncelle veya koru
+        password: isLdap ? null : (password || (data[userId] ? data[userId].password : '1234'))
+    };
+
+    fs.writeFileSync(usersFile, JSON.stringify(data, null, 2));
+    logAudit('USER_UPSERT', 'Admin', { userId, role, isLdap });
+    res.json({ message: "Kullanıcı başarıyla kaydedildi.", user: data[userId] });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Toggle User Status (Suspend / Active)
+router.post('/users/:userId/status', (req, res) => {
+  try {
+    const { isActive } = req.body;
+    const usersFile = path.join(__dirname, '../../knowledge/users.json');
+    const data = JSON.parse(fs.readFileSync(usersFile, 'utf8') || '{}');
+    
+    if (!data[req.params.userId]) {
+        return res.status(404).json({ error: "Kullanıcı bulunamadı." });
+    }
+    
+    data[req.params.userId].isActive = !!isActive;
+    fs.writeFileSync(usersFile, JSON.stringify(data, null, 2));
+    
+    logAudit('USER_STATUS_CHANGE', 'Admin', { userId: req.params.userId, isActive });
+    res.json({ message: `Kullanıcı durumu '${isActive ? 'Aktif' : 'Pasif'}' olarak güncellendi.` });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Delete a single user
 router.delete('/users/:userId', (req, res) => {
   try {
@@ -642,15 +690,23 @@ router.get('/analytics', (req, res) => {
             });
         }
 
+        const stats = getStats();
+        
+        const integrationsFile = path.join(__dirname, '../database/integrations.json');
+        let activeInts = 0;
+        if (fs.existsSync(integrationsFile)) {
+            activeInts = JSON.parse(fs.readFileSync(integrationsFile, 'utf8') || '[]').length;
+        }
+
         res.json({
             status: "Healthy",
             uptime: Math.floor(process.uptime()),
             totalUsers: sessionCount,
-            totalInteractions: totalMessages,
-            activeIntegrations: 3, 
-            intentAccuracy: 0.94,
-            responseAvgTime: "1.2s",
-            dailyVolume: [12, 19, 3, 5, 2, 3, 7] 
+            totalInteractions: totalMessages || stats.totalRequests || 0,
+            activeIntegrations: activeInts,
+            intentAccuracy: stats.avgConfidence || 0.94,
+            responseAvgTime: "0.8s",
+            dailyVolume: stats.trend ? stats.trend.data.slice(-7) : [0,0,0,0,0,0,0]
         });
     } catch (e) {
         res.status(500).json({ error: e.message });

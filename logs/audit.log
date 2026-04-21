@@ -1,3 +1,1 @@
-{"action":"UNIT_UPDATE","actor":"Admin","details":{"name":"Genel müdürlük"},"ip":"unknown","timestamp":"2026-04-14T10:45:33.748Z"}
-{"action":"UNIT_UPDATE","actor":"Admin","details":{"name":"Bilgi İşlem"},"ip":"unknown","timestamp":"2026-04-14T11:07:49.666Z"}
-{"action":"UNIT_UPDATE","actor":"Admin","details":{"name":"Yazılım Geliştirme Şefliği"},"ip":"unknown","timestamp":"2026-04-15T09:22:20.651Z"}
+{"action":"CONFIG_UPDATE","actor":"Admin","details":{},"ip":"unknown","timestamp":"2026-04-21T06:42:42.093Z"}

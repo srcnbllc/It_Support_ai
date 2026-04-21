@@ -1,5 +1,6 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { 
   LayoutDashboard, 
   Users, 
@@ -18,6 +19,9 @@ import {
 } from 'lucide-react';
 
 const Sidebar = () => {
+    const { logout, user } = useAuth();
+    const navigate = useNavigate();
+
     const menuItems = [
         { name: "Dashboard", path: "/", icon: LayoutDashboard },
         { name: "Raporlar & Analiz", path: "/reports", icon: BarChart3 },
@@ -33,6 +37,15 @@ const Sidebar = () => {
         { name: "Biletler", path: "/tickets", icon: Ticket },
     ];
 
+    const filteredMenu = (user?.role?.toUpperCase() === 'ADMIN') 
+        ? menuItems 
+        : menuItems.filter(m => m.path === '/asistan');
+
+    const handleLogout = () => {
+        logout();
+        navigate('/login');
+    };
+
     return (
         <aside className="w-64 h-screen glass-panel border-r border-white/5 flex flex-col">
             <div className="p-8 flex items-center space-x-3">
@@ -43,7 +56,7 @@ const Sidebar = () => {
             </div>
 
             <nav className="flex-1 px-4 py-4 space-y-1">
-                {menuItems.map((item) => (
+                {filteredMenu.map((item) => (
                     <NavLink
                         key={item.path}
                         to={item.path}
@@ -62,7 +75,11 @@ const Sidebar = () => {
             </nav>
 
             <div className="p-4 border-t border-white/5">
-                <button className="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 hover:text-red-400 hover:bg-red-400/5 transition-all">
+                <div className="mb-4 px-2 flex flex-col">
+                    <span className="text-xs text-slate-500 uppercase tracking-widest font-bold">Oturum</span>
+                    <span className="text-sm font-medium text-blue-400">{user?.name || "Kullanıcı"} ({user?.role})</span>
+                </div>
+                <button onClick={handleLogout} className="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-500 hover:text-red-400 hover:bg-red-400/5 transition-all">
                     <LogOut size={18} />
                     <span>Çıkış Yap</span>
                 </button>

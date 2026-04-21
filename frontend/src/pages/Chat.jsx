@@ -7,8 +7,9 @@ export default function Chat() {
     ]);
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
+    const [isUploading, setIsUploading] = useState(false);
     const messagesEndRef = useRef(null);
-    const [attachToast, setAttachToast] = useState(false);
+    const fileRef = useRef(null);
     const userId = 'LDAP-101'; // In production, this would come from auth
 
     const scrollToBottom = () => {
@@ -73,6 +74,44 @@ export default function Chat() {
             setMessages(prev => [...prev, { role: 'assistant', text: 'Üzgünüm, şu an bağlantı kuramıyorum. Lütfen daha sonra tekrar deneyin.', isError: true }]);
         } finally {
             setIsLoading(false);
+        }
+    };
+
+    const handleFileUpload = async (e) => {
+        const files = e.target.files;
+        if (!files || files.length === 0) return;
+        
+        setIsUploading(true);
+        const fileName = files[0].name;
+        
+        // Optimistik kullanıcı mesajı (Yükleniyor)
+        setMessages(prev => [...prev, { role: 'user', text: `📎 Belge Yükleniyor: ${fileName}` }]);
+
+        const formData = new FormData();
+        for (let i=0; i<files.length; i++) {
+           formData.append('docs', files[i]);
+        }
+
+        try {
+            const res = await fetch('/admin/upload-docs', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+            if (res.ok) {
+                setMessages(prev => [...prev, { 
+                    role: 'assistant', 
+                    text: `✅ **${fileName}** başarıyla sisteme yüklendi.\nSürekli RAG Tarayıcısı belgeyi şu anda kendi zihnine okuyup indeksliyor. Birkaç saniye içinde bu belge hakkında sorular sorabilirsiniz.`,
+                    category: 'Sistem - RAG Okuma'
+                }]);
+            } else {
+                throw new Error(data.error || 'Yükleme başarısız');
+            }
+        } catch (err) {
+            setMessages(prev => [...prev, { role: 'assistant', text: `⚠️ Belge yüklenemedi: ${err.message}`, isError: true }]);
+        } finally {
+            setIsUploading(false);
+            if (fileRef.current) fileRef.current.value = null;
         }
     };
 
@@ -220,19 +259,26 @@ export default function Chat() {
 
             {/* Input Area */}
             <div className="p-8 bg-[#1e293b]/50 backdrop-blur-xl border-t border-white/10">
-                {attachToast && (
-                    <div className="max-w-5xl mx-auto mb-4 px-5 py-3 bg-blue-500/10 border border-blue-500/20 rounded-2xl text-blue-300 text-sm font-bold flex items-center gap-3 animate-fade">
-                        <Paperclip size={16} /> Dosya ekleme özelliği yakında aktif olacak. Şu an metin tabanlı sorgular desteklenmektedir.
-                    </div>
-                )}
+                <input 
+                    type="file" 
+                    ref={fileRef} 
+                    onChange={handleFileUpload} 
+                    className="hidden" 
+                    accept=".pdf,.doc,.docx,.txt,.csv,.xlsx" 
+                />
+                
                 <form 
                     onSubmit={handleSend} 
                     className="max-w-5xl mx-auto relative group"
                     autoComplete="off"
                 >
                     <div className="absolute left-5 top-1/2 -translate-y-1/2 flex gap-2">
-                        <button type="button" onClick={() => { setAttachToast(true); setTimeout(() => setAttachToast(false), 4000); }} className="p-2.5 text-slate-400 hover:text-white transition-all hover:bg-white/5 rounded-xl">
-                            <Paperclip size={22} />
+                        <button 
+                             type="button" 
+                             onClick={() => fileRef.current?.click()} 
+                             disabled={isUploading}
+                             className={`p-2.5 transition-all rounded-xl ${isUploading ? 'text-slate-600' : 'text-slate-400 hover:text-white hover:bg-white/5'}`}>
+                            {isUploading ? <Loader2 size={22} className="animate-spin" /> : <Paperclip size={22} />}
                         </button>
                     </div>
                     <input 

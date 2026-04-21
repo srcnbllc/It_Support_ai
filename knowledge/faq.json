@@ -1,80 +1,83 @@
 [
   {
-    "category": "network",
-    "question": "internet çalışmıyor bağlantı koptu yavaş",
+    "category": "hardware",
+    "question": "genel donanım sorunları bilgisayarım açılmıyor mavi ekran verdi siyah ekran klavye çalışmıyor fare dondu anakart",
     "solution": [
-      "1. Cihazınızın Wi-Fi özelliğinin açık olduğunu kontrol edin.",
-      "2. Ethernet kablosunun takılı olduğundan emin olun.",
-      "3. Modemi/Yönlendiriciyi yeniden başlatmayı deneyin.",
-      "4. Sorun devam ederse BT birimine dahili 1234'ten ulaşın."
+      "🖥️ **Genel Donanım Sorunları (PC, Klavye, Mouse)**",
+      "**Ana Çözüm:** Cihazınızın fişini (veya bataryasını) tamamen söküp 10 saniye bekledikten sonra tekrar takarak güç tuşuna basılı tutun. Harici donanımların (klavye, fare) USB kablolarını çıkarıp farklı portlara takmayı deneyin.",
+      "**Alternatif Çözüm (Masaüstü):** Ekran siyah ise monitör kablosunun hem bilgisayar kasasına hem de prize tam oturduğundan emin olun.",
+      "**Yönlendirme:** Çözüm sağlanamadıysa, anakart veya güç kaynağı yanmış olabilir. Lütfen 'destek.bogazici.local' üzerinden donanım kategorisinde arıza bileti açınız veya (1234) BT Yardım Masası'nı arayınız."
+    ]
+  },
+  {
+    "category": "network",
+    "question": "vpn nedir nasıl çalışır uzaktan nasıl bağlanırım anyconnect vpn çalışmıyor kurum ağına erişim",
+    "solution": [
+      "🔒 **VPN Nedir ve Uzaktan Bağlantı Nasıl Kurulur?**",
+      "**Bilgi:** VPN (Sanal Özel Ağ), şirket dışındayken (ev, kafe) Boğaziçi iç ağına (kurum sunucuları, EBYS, ortak klasörler) güvenli şekilde bağlanmanızı sağlayan köprüdür.",
+      "**Ana Çözüm:** Bilgisayarınızdaki 'Cisco AnyConnect' uygulamasını açın. Adres kısmına 'vpn.kurum.gov.tr' yazıp kurumsal mail adresiniz ve portal şifrenizle giriş yapın.",
+      "**Alternatif Çözüm:** AnyConnect hata veriyorsa, uygulamayı tamamen kapatın (sağ alt köşeden Çıkış/Exit diyerek) ve internet bağlantınızı (Wi-Fi'yi kapatıp açarak) yenileyip tekrar deneyin.",
+      "**Yönlendirme:** SSL sertifika kaynaklı bir hata alıyorsanız hesabınızın VPN erişim yetkisi olmayabilir. Yöneticinizin onayı ile BT birimine (dahili 1234) VPN yetki talebinde bulunun."
     ]
   },
   {
     "category": "hardware",
-    "question": "yazıcı çıktı vermiyor kağıt sıkıştı çevrimdışı",
+    "question": "bilgisayar sorunları yavaşlık donma ısınma kasma aşırı yavaş fan çok ses çıkarıyor performans",
     "solution": [
-      "1. Yazıcının kağıt ve toner seviyesini kontrol edin.",
-      "2. Yazıcının açık ve ağa bağlı olduğundan emin olun.",
-      "3. Sıkışan kağıt varsa nazikçe temizleyin.",
-      "4. Bilgisayarınızdaki yazıcı kuyruğunu temizleyin."
+      "🐌 **Bilgisayar Sorunları (Performans & Yavaşlık)**",
+      "**Ana Çözüm:** Görev Yöneticisi'ni (Ctrl+Shift+Esc) açarak CPU veya RAM'i en çok kullanan Google Chrome veya ağır Excel dosyası gibi uygulamaları sonlandırın. Bilgisayarı uyku moduna almak yerine 'Yeniden Başlat' seçeneği ile temiz kapatıp açın.",
+      "**Alternatif Çözüm:** Kurumsal Antivirüs yazılımı (Kaspersky/Defender) o an arkaplanda 'Tam Tarama' yapıyor olabilir. Görev çubuğundan ikonuna tıklayarak taramanın bitmesini bekleyin.",
+      "**Yönlendirme:** Cihaz kronik olarak yavaşsa ve 5 yıldan eski ise termal macun/SSD yenilemesi için Donanım Servisine başvurabilirsiniz."
+    ]
+  },
+  {
+    "category": "network",
+    "question": "internet yok bağlantı koptu sayfalar açılmıyor wifi bağlanmıyor ağda sorun var",
+    "solution": [
+      "📶 **İnternet ve Ağ Erişimi Sorunları**",
+      "**Ana Çözüm:** Sağ alt köşedeki Wi-Fi / Ağ ikonuna tıklayarak bağlantıyı kesip tekrar bağlanmayı deneyin. 'BOGAZICI_CORP' ağına bağlı olduğunuzdan emin olun.",
+      "**Alternatif Çözüm:** Eğer ethernet kablosu (masaüstü pc) kullanıyorsanız kablonun hem bilgisayara hem de duvardaki prize tam oturduğunu ('Tık' sesini) kontrol edin.",
+      "**Yönlendirme:** Yanınızdaki çalışma arkadaşlarınızda da ağ yoksa genel switch arızası olabilir. Bu durumu direkt BT Destek (1234) hattına santralden iletiniz."
     ]
   },
   {
     "category": "account",
-    "question": "şifremi unuttum giriş yapamıyorum hesap kilitlendi",
+    "question": "şifremi unuttum süresi doldu kilitlendi hesaba giremiyorum login hatası parola",
     "solution": [
-      "1. Kurum portalındaki 'Şifremi Unuttum' ekranına gidin.",
-      "2. Kayıtlı telefonunuza gelen SMS kodu ile şifrenizi sıfırlayın.",
-      "3. Hesabınız kilitlendiyse 15 dakika bekleyin, otomatik açılacaktır.",
-      "4. Acil durumlar için BT Güvenlik masasına başvurun."
+      "🔑 **Şifre Sıfırlama ve Hesap Kilidi**",
+      "**Ana Çözüm:** Telefonunuzdan portal.bogaziciyunetim.com adresini açarak 'Şifremi Unuttum' linkine tıklayın ve TC Kimlik numaranızla kendinize SMS doğrulama kodu gönderin.",
+      "**Alternatif Çözüm:** Üst üste çok yanlış şifre girildiğinde güvenlik gereği hesap 15 dakika kilitlenir. Bu süreyi bekledikten sonra tekrar deneyin.",
+      "**Yönlendirme:** Şirkete kayıtlı eski bir telefon numaranız varsa SMS alamazsınız. Numarayı güncellemek veya kilidi hemen açtırmak için İnsan Kaynakları üzerinden BT onayına başvurunuz."
     ]
   },
   {
     "category": "software",
-    "question": "e-posta outlook çalışmıyor mail gelmiyor",
+    "question": "outlook hata veriyor mailler gelmiyor posta kutusu dolu e-posta açılmıyor arşivleme",
     "solution": [
-      "1. İnternet bağlantınızı kontrol edin.",
-      "2. Outlook'un 'Çevrimdışı Çalış' modunda olmadığını doğrulayın.",
-      "3. Posta kutusu kotanızın dolup dolmadığını kontrol edin.",
-      "4. Outlook'u kapatıp tekrar açmayı deneyin."
+      "📧 **E-Posta (Outlook) Hataları**",
+      "**Ana Çözüm:** 'Kota Doldu' (Mailbox Full) uyarısı alıyorsanız, Gereksiz/Junk maillerinizi silin ve büyük boyutlu eklere sahip eski yazışmaları temizleyin.",
+      "**Alternatif Çözüm:** Outlook alt barda 'Bağlantı Kesildi' (Disconnected) yazıyorsa, Gönder/Al (Send/Receive) menüsünden 'Çevrimdışı Çalış'a basılı olup olmadığını kontrol edin.",
+      "**Yönlendirme:** Mail yedekleme (PST arşivi oluşturma) ihtiyacınız varsa veya sorunu aşamadıysanız 'destek.bogazici.local' üzerinden Uzaktan Bağlantı talebi açınız."
     ]
   },
   {
-    "category": "network",
-    "question": "vpn nasıl kurulur anyconnect bağlantısı",
+    "category": "software",
+    "question": "ortak klasöre bağlanamıyorum fileserver erişim engellendi yetki yok dosya paylaşımı",
     "solution": [
-      "1. 'AnyConnect' uygulamasını açın.",
-      "2. Sunucu adresi kısmına 'vpn.kurum.gov.tr' yazın.",
-      "3. TC Kimlik No ve portal şifrenizle giriş yapın.",
-      "4. Bağlantı kurulduğunda taskbar'da kilit simgesi çıkacaktır."
+      "📁 **Ortak Klasör (File Server) Erişim Sorunu**",
+      "**Ana Çözüm:** Bilgisayarım (This PC) klasör adres çubuğuna `\\\\fs.bogazici.local\\Ortak` yazarak direkt bağlanmayı deneyin. VPN kapalı iken bağlanamaz.",
+      "**Alternatif Çözüm:** Bir dosyayı açarken 'Erişim Engellendi (Access Denied)' alırsanız, o departmana ait okuma/yazma yetkiniz yoktur.",
+      "**Yönlendirme:** Yeni bir ortak klasör yetkisi almak için yöneticinizden (Birim Müdürü) EBYS üzerinden BT birimine 'Yetkilendirme Onay Formu' iletilmesi zorunludur."
     ]
   },
   {
-    "category": "network",
-    "question": "misafir internetine nasıl bağlanırım guest wifi",
+    "category": "software",
+    "question": "yazıcı çalışmıyor toner bitti ağ yazıcısını göremiyorum yazdırmıyor belge kuyrukta kaldı print",
     "solution": [
-      "1. 'GUEST-WIFI' ağına bağlanın.",
-      "2. Karşılama ekranında telefon numaranızı girin.",
-      "3. SMS ile gelen kodu ekrana yazın.",
-      "4. Günlük 2GB limitiniz bulunmaktadır."
+      "🖨️ **Özelleştirilmiş Yazıcı/Toner Sorunları**",
+      "**Ana Çözüm:** Bilgisayarın sağ alt köşesindeki yazıcı ikonuna çift tıklayıp 'Belge İptal Et/Temizle' derseniz kuyruk temizlenir ve kilitlenen belgeler açılır.",
+      "**Alternatif Çözüm:** Yeni bir ofis yazıcısına bağlanmak için Windows Başlat menüsüne `\\\\print-server` yazarak enter'a basın ve size yakın olan yazıcıya sağ tıklayıp 'Bağlan' deyin.",
+      "**Yönlendirme:** Ekranda toner uyarısı varsa, eski toneri sallayıp takmak sadece günü kurtarır. Kalıcı çözüm için İdari İşler veya BT'den 'Sarf Malzeme Talebi' isteyiniz."
     ]
-  },
-  {
-    "question": "Aşağıda sistemimize yeni eklenmiş bir kurumsal belgenin içeriği yer almaktadır.",
-    "solution": "Bu metni okuyarak personellerin bu belge üzerinden sorabileceği SIKÇA SORULAN SORULARI tespit et. (Kaynak: bt_rehber.txt - OtoÖğrenim)",
-    "source": "bt_rehber.txt",
-    "autoGenerated": true
-  },
-  {
-    "question": "[Soru cümlesi]",
-    "solution": "[Cevap metni] (Kaynak: bt_rehber.txt - OtoÖğrenim)",
-    "source": "bt_rehber.txt",
-    "autoGenerated": true
-  },
-  {
-    "question": "[Soru cümlesi]",
-    "solution": "[Cevap metni] (Kaynak: uygulama_rehberi.txt - OtoÖğrenim)",
-    "source": "uygulama_rehberi.txt",
-    "autoGenerated": true
   }
 ]
